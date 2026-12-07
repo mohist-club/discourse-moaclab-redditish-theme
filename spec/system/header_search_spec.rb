@@ -125,4 +125,20 @@ RSpec.describe "Header search compatibility", system: true do
     expect(appearance["shadow"]).to eq("none")
     expect(appearance["position"]).to eq("fixed")
   end
+
+  it "shows a shortcut hint and focuses the search with Ctrl K" do
+    SiteSetting.chat_enabled = false if SiteSetting.respond_to?(:chat_enabled=)
+    visit("/c/#{category.slug}/#{category.id}")
+    expect(page).to have_css("#header-search-input")
+
+    hint = <<~JS
+      getComputedStyle(document.querySelector('#header-search-input').closest('.search-input'), '::after')
+    JS
+    expect(page.evaluate_script("#{hint.strip}.content")).to eq('"Ctrl K"')
+    expect(page.evaluate_script("#{hint.strip}.display")).not_to eq("none")
+
+    find("body").send_keys([:control, "k"])
+    expect(page).to have_css("#header-search-input:focus")
+    expect(page.evaluate_script("#{hint.strip}.display")).to eq("none")
+  end
 end

@@ -97,6 +97,12 @@ header_search_brand_mark:
     en: "Header search as a solid grey pill with the small site logo on the left and a centered placeholder."
     zh_CN: "顶栏搜索框改为浅灰实心胶囊：左侧显示站点小图标，占位文字居中。"
 
+header_search_shortcut:
+  default: true
+  description:
+    en: "Show a keyboard shortcut hint (⌘ K / Ctrl K) inside the header search; the shortcut focuses the search field. Hidden on mobile."
+    zh_CN: "顶栏搜索框右侧显示快捷键提示（⌘ K / Ctrl K），按下即聚焦搜索框。手机端不显示。"
+
 header_create_topic_button:
   default: true
   description:

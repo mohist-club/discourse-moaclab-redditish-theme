@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.15.0`
+版本 / Version：`1.16.0`
+
+## 1.16.0
+
+- 顶栏搜索框右侧显示快捷键提示（Mac 为 ⌘ K，其他系统为 Ctrl K），按下即聚焦搜索框；原生「/」照常可用。聚焦或输入后提示隐藏，手机端不显示，在编辑器里按 ⌘K/Ctrl K 仍是插入链接（设置 `header_search_shortcut`）。
+- Header search shows a shortcut hint (⌘ K on Mac, Ctrl K elsewhere) that focuses the field; core "/" still works. The hint hides on focus or input and on mobile, and ⌘K/Ctrl K inside editors still inserts a link (setting `header_search_shortcut`).
 
 ## 1.15.0
 
