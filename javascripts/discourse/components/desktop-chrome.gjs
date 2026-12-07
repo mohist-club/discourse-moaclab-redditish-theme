@@ -5,6 +5,7 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import UserMenuWrapper from "discourse/components/header/user-menu-wrapper";
+import bodyClass from "discourse/helpers/body-class";
 import getURL from "discourse/lib/get-url";
 import DiscourseURL from "discourse/lib/url";
 import { i18n } from "discourse-i18n";
@@ -12,7 +13,6 @@ import { desktopApp } from "../lib/desktop-app";
 import DesktopSearchModal from "./desktop-search-modal";
 
 const COLLAPSED_KEY = "moaclab-desktop-sidebar-collapsed";
-const COLLAPSED_CLASS = "rd-app-sidebar-collapsed";
 const TABS_KEY = "moaclab-desktop-tabs";
 const MAX_TABS = 12;
 
@@ -119,6 +119,7 @@ export default class DesktopChrome extends Component {
   @service currentUser;
   @service modal;
   @service dialog;
+  @service site;
 
   @tracked pageTitle = "";
   @tracked collapsed = false;
@@ -155,7 +156,6 @@ export default class DesktopChrome extends Component {
     this.pageTitle = pageTitleText();
     this.update = this.app.update || null;
     this.collapsed = readStorage(COLLAPSED_KEY) === "1";
-    document.body.classList.toggle(COLLAPSED_CLASS, this.collapsed);
     this.initTabs();
   }
 
@@ -165,11 +165,19 @@ export default class DesktopChrome extends Component {
     window.removeEventListener("moaclab-desktop:update", this.onUpdate);
     this.titleObserver?.disconnect();
     this.router.off("routeDidChange", this.onRouteChange);
-    document.body.classList.remove(COLLAPSED_CLASS);
   }
 
   get show() {
     return !!this.app;
+  }
+
+  // the desktop layout only: a phone-sized window keeps the mobile view
+  get desktopLayout() {
+    return this.show && !this.site.mobileView;
+  }
+
+  get platformClass() {
+    return `rd-app--${this.app?.platform || "macos"}`;
   }
 
   get isWindows() {
@@ -399,7 +407,6 @@ export default class DesktopChrome extends Component {
   toggleSidebar() {
     this.collapsed = !this.collapsed;
     writeStorage(COLLAPSED_KEY, this.collapsed ? "1" : "0");
-    document.body.classList.toggle(COLLAPSED_CLASS, this.collapsed);
   }
 
   // ---- update ----
@@ -564,6 +571,12 @@ export default class DesktopChrome extends Component {
   }
 
   <template>
+    {{#if this.desktopLayout}}
+      {{bodyClass "rd-app" this.platformClass}}
+      {{#if this.collapsed}}
+        {{bodyClass "rd-app-sidebar-collapsed"}}
+      {{/if}}
+    {{/if}}
     {{#if this.show}}
       <div class="rd-app-dragbar" data-tauri-drag-region></div>
       <div class="rd-app-capsule rd-app-tabs">

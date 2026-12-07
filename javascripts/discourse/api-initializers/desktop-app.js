@@ -27,16 +27,6 @@ export default apiInitializer((api) => {
     return;
   }
 
-  // the desktop layout only: a phone-sized window keeps the mobile shell
-  const sync = () => {
-    const desktop = !document.documentElement.classList.contains("mobile-view");
-    const body = document.body.classList;
-    body.toggle("rd-app", desktop);
-    body.toggle(`rd-app--${app.platform}`, desktop);
-  };
-  sync();
-  api.onPageChange(sync);
-
   api.renderInOutlet("above-main-container", DesktopChrome);
   api.renderInOutlet("before-sidebar-sections", DesktopSidebarHead);
 
