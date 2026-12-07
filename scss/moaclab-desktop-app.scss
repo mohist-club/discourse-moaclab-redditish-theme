@@ -1,0 +1,720 @@
+// =========================================================
+// Moaclab desktop client, design C. Only with body.rd-app,
+// which api-initializers/desktop-app.js sets inside the client
+// (mohist-club/mohist-club-moaclab-desktop) when desktop_app_mode
+// is on; browsers never get it.
+//  - no header: the sidebar runs the full window height; its head
+//    (desktop-sidebar-head.gjs) has room for the macOS window
+//    buttons, Search and Hide, the wordmark and Create
+//  - from client 0.2.0 the window is transparent over a system
+//    material (html[data-moaclab-material]: glass, vibrancy, mica);
+//    the page is then transparent where the sidebar is and opaque
+//    behind the content, so only the sidebar shows the glass
+//  - floating capsules over the content (desktop-chrome.gjs):
+//    tabs on the left; update, notifications, reload and the
+//    account on the right; window buttons on Windows
+// =========================================================
+
+$rd-app-sidebar: 260px;
+$rd-app-bar: 56px;
+
+// the macOS window buttons: x 18, three 14px buttons 20px apart
+$rd-app-lights-w: 80px;
+$rd-app-sidebar-ico: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='15' rx='3'/%3E%3Cpath d='M9.5 4.5v15'/%3E%3C/svg%3E";
+$rd-app-search: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2'/%3E%3C/svg%3E";
+$rd-app-chevron: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E";
+$rd-app-refresh: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 5.7'/%3E%3Cpath d='M20 4v7h-7'/%3E%3C/svg%3E";
+$rd-app-bell: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8'/%3E%3Cpath d='M10 21h4'/%3E%3C/svg%3E";
+$rd-app-home: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E";
+$rd-app-plus: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E";
+$rd-app-min: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 5h10'/%3E%3C/svg%3E";
+$rd-app-max: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='.5' y='.5' width='9' height='9'/%3E%3C/svg%3E";
+$rd-app-close: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 0l10 10M10 0 0 10'/%3E%3C/svg%3E";
+
+@mixin rd-app-glyph($url, $size: 18px) {
+  &::before {
+    content: "";
+    display: block;
+    width: $size;
+    height: $size;
+    background: currentcolor;
+    mask: url($url) center / $size $size no-repeat;
+  }
+}
+
+// sticky elements (topic timeline, list headers) start at the top
+html.moaclab-desktop:has(> body.rd-app) {
+  --header-offset: 0px !important;
+}
+
+.rd-app-sidehead,
+.rd-app-dragbar,
+.rd-app-capsule,
+.rd-app-actions,
+.rd-app-wincontrols {
+  display: none;
+}
+
+@media (width >= 768px) {
+  body.rd-app {
+    --d-sidebar-width: #{$rd-app-sidebar};
+    --rd-app-left: var(--d-sidebar-width);
+
+    .d-header-wrap {
+      display: none;
+    }
+
+    #main-outlet-wrapper {
+      padding-top: $rd-app-bar;
+    }
+  }
+
+  body.rd-app:not(.has-sidebar-page),
+  body.rd-app.rd-app-sidebar-collapsed {
+    --rd-app-left: 0px;
+  }
+
+  body.rd-app.rd-app-sidebar-collapsed {
+    --d-sidebar-width: 0px;
+
+    .sidebar-wrapper {
+      display: none;
+    }
+  }
+
+  // ---- the sidebar: full height ----
+  body.rd-app:not(.admin-interface) .sidebar-wrapper {
+    top: 0;
+    height: 100dvh;
+    border-right: 1px solid var(--moaclab-line);
+    background: var(--moaclab-surface);
+  }
+
+  body.rd-app:not(.admin-interface) .sidebar-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: transparent;
+  }
+
+  // ---- over the client's glass: transparent sidebar, opaque content ----
+  html.moaclab-desktop:is(
+      [data-moaclab-material="glass"],
+      [data-moaclab-material="vibrancy"],
+      [data-moaclab-material="mica"]
+    ):has(> body.rd-app) {
+    background: transparent;
+
+    body.rd-app {
+      background: transparent;
+
+      // the content's own backdrop, right of the sidebar
+      &::after {
+        content: "";
+        position: fixed;
+        inset: 0 0 0 var(--rd-app-left);
+        z-index: -1;
+        background: var(--secondary);
+        pointer-events: none;
+      }
+    }
+
+    body.rd-app:not(.admin-interface) .sidebar-wrapper {
+      border-right-color: rgb(127 127 127 / 18%);
+      background: transparent;
+    }
+  }
+
+  // Mica is darker and flatter than macOS glass: a light veil keeps text crisp
+  html.moaclab-desktop[data-moaclab-material="mica"]:has(> body.rd-app)
+    body.rd-app:not(.admin-interface)
+    .sidebar-wrapper {
+    background: color-mix(in srgb, var(--secondary) 30%, transparent);
+  }
+
+  // ---- the sidebar's head ----
+  body.rd-app .rd-app-sidehead {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    padding: 0 12px 8px;
+    user-select: none;
+  }
+
+  .rd-app-sidehead__bar {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    justify-content: flex-end;
+    height: 52px;
+  }
+
+  body.rd-app--macos .rd-app-sidehead__bar {
+    padding-left: $rd-app-lights-w;
+  }
+
+  .rd-app-wordmark {
+    position: relative;
+    display: block;
+    width: 128px;
+    height: 25px;
+    margin: 6px 12px 14px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &::before {
+      background: var(--moaclab-wordmark-color, #f25f5f);
+      mask: url($moaclab-wordmark) left center / contain no-repeat;
+    }
+
+    &::after {
+      background: var(--moaclab-wordmark-accent, #25a7a3);
+      mask: url($moaclab-wordmark-dot) left center / contain no-repeat;
+    }
+
+    span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .rd-app-create {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 22px;
+    background: rgb(127 127 127 / 14%);
+    color: var(--moaclab-ink);
+    font: 600 14px / 1 var(--font-family);
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(127 127 127 / 22%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--moaclab-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  .rd-app-create__ico {
+    @include rd-app-glyph($rd-app-plus, 18px);
+  }
+
+  // ---- the strip behind the capsules: drags the window ----
+  body.rd-app .rd-app-dragbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: var(--rd-app-left);
+    z-index: 200;
+    display: block;
+    height: $rd-app-bar;
+  }
+
+  // ---- floating capsules ----
+  body.rd-app .rd-app-capsule {
+    box-sizing: border-box;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    height: 40px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: var(--secondary);
+    box-shadow:
+      0 0 0 1px var(--moaclab-line),
+      0 4px 14px rgb(0 0 0 / 8%);
+    color: var(--moaclab-ink);
+    user-select: none;
+  }
+
+  body.rd-app .rd-app-tabs {
+    position: fixed;
+    top: 8px;
+    left: calc(var(--rd-app-left) + 16px);
+    z-index: 205;
+    max-width: calc(100vw - var(--rd-app-left) - 420px);
+  }
+
+  // sidebar hidden on macOS: clear the window buttons
+  body.rd-app--macos:is(.rd-app-sidebar-collapsed, :not(.has-sidebar-page))
+    .rd-app-tabs {
+    left: $rd-app-lights-w;
+  }
+
+  body.rd-app .rd-app-actions {
+    position: fixed;
+    top: 8px;
+    right: 16px;
+    z-index: 205;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  body.rd-app--windows .rd-app-actions {
+    right: 3 * 46px + 12px;
+  }
+
+  // Windows caption buttons, top right
+  body.rd-app--windows .rd-app-wincontrols {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 206;
+    display: flex;
+    height: 36px;
+  }
+}
+
+.rd-app-btn {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--moaclab-ink);
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(127 127 127 / 14%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--moaclab-ink);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    background: transparent;
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &--sidebar {
+    @include rd-app-glyph($rd-app-sidebar-ico, 20px);
+  }
+
+  &--search {
+    @include rd-app-glyph($rd-app-search, 19px);
+  }
+
+  &--back {
+    @include rd-app-glyph($rd-app-chevron);
+
+    &::before {
+      transform: scaleX(-1);
+    }
+  }
+
+  &--forward {
+    @include rd-app-glyph($rd-app-chevron);
+  }
+
+  &--reload {
+    @include rd-app-glyph($rd-app-refresh, 18px);
+    color: var(--moaclab-muted);
+
+    &.is-checking::before {
+      animation: rd-app-spin 0.8s linear infinite;
+    }
+  }
+
+  &--bell {
+    @include rd-app-glyph($rd-app-bell, 19px);
+    position: relative;
+
+    &.is-open {
+      background: rgb(127 127 127 / 14%);
+    }
+  }
+}
+
+// ---- tabs ----
+.rd-app-tab {
+  display: flex;
+  flex: 0 1 200px;
+  align-items: center;
+  min-width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  color: var(--moaclab-muted);
+  font-size: 13px;
+
+  &:hover {
+    color: var(--moaclab-ink);
+  }
+
+  &.is-active {
+    background: var(--moaclab-pill);
+    color: var(--moaclab-ink);
+    font-weight: 600;
+  }
+}
+
+.rd-app-tab__main {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+
+  &:focus-visible {
+    outline: 2px solid var(--moaclab-ink);
+    outline-offset: -2px;
+  }
+}
+
+.rd-app-tab__home {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  mask: url($rd-app-home) center / 16px 16px no-repeat;
+}
+
+.rd-app-tab__title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// only while the pointer is over the tab (or the button has focus)
+.rd-app-tab__close {
+  @include rd-app-glyph($rd-app-close, 8px);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 6px 0 -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--moaclab-muted);
+  opacity: 0;
+  cursor: default;
+
+  .rd-app-tab:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:hover {
+    background: rgb(127 127 127 / 18%);
+    color: var(--moaclab-ink);
+  }
+}
+
+// ---- right: update, notifications / reload, account ----
+.rd-app-update {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: #f25f5f;
+  color: #fff;
+  font: 600 13px / 1 var(--font-family);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.rd-app-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #f25f5f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+body.rd-app .rd-app-account {
+  gap: 8px;
+  padding: 0 14px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--moaclab-ink);
+  }
+}
+
+.rd-app-account__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.rd-app-auth {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--moaclab-pill);
+  color: var(--moaclab-ink);
+  font: 600 14px / 1 var(--font-family);
+  cursor: pointer;
+
+  &--signup {
+    background: #f25f5f;
+    color: #fff;
+  }
+}
+
+.rd-app-usermenu {
+  position: fixed;
+  top: $rd-app-bar;
+  right: 12px;
+  z-index: 1100;
+
+  .user-menu-dropdown-wrapper,
+  .menu-panel {
+    position: relative;
+    inset: auto;
+  }
+
+  .menu-panel {
+    max-height: calc(100dvh - #{$rd-app-bar + 16px});
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+  }
+}
+
+.rd-app-wc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--moaclab-ink);
+  cursor: default;
+
+  &:hover {
+    background: rgb(127 127 127 / 16%);
+  }
+
+  &--min {
+    @include rd-app-glyph($rd-app-min, 10px);
+  }
+
+  &--max {
+    @include rd-app-glyph($rd-app-max, 10px);
+  }
+
+  &--close {
+    @include rd-app-glyph($rd-app-close, 10px);
+
+    &:hover {
+      background: #c42b1c;
+      color: #fff;
+    }
+  }
+}
+
+@keyframes rd-app-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ---- search dialog (desktop-search-modal.gjs) ----
+.rd-search-modal {
+  .d-modal__container {
+    width: 640px;
+    max-width: calc(100vw - 32px);
+    margin-top: 12vh;
+    align-self: flex-start;
+    border-radius: 16px;
+    overflow: visible;
+  }
+
+  .d-modal__body {
+    padding: 12px;
+    overflow: visible;
+  }
+
+  .search-menu-container {
+    position: relative;
+  }
+
+  .search-menu .menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+// ---- log-in / sign-up dialog (desktop-auth-dialog.gjs) ----
+.rd-auth-dialog {
+  .d-modal__container {
+    position: relative;
+    width: 420px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 48px);
+    border-radius: 16px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+
+  .d-modal__header {
+    display: none;
+  }
+
+  .d-modal__body {
+    display: flex;
+    padding: 0;
+    overflow: auto;
+  }
+}
+
+.rd-auth-dialog__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--secondary);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+
+  .rd-auth-dialog.is-ready & {
+    opacity: 1;
+  }
+}
+
+.rd-auth-dialog__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rd-auth-dialog__close {
+  @include rd-app-glyph($rd-app-close, 12px);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--moaclab-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--moaclab-pill);
+    color: var(--moaclab-ink);
+  }
+}
+
+// the page inside the dialog's frame: only its form, on the card's colour
+html.rd-auth-embed,
+body.rd-auth-embed {
+  min-height: 0 !important;
+  overflow: hidden;
+  background: var(--secondary) !important;
+}
+
+body.rd-auth-embed {
+  .d-header-wrap,
+  .sidebar-wrapper,
+  .footer-nav,
+  .powered-by-discourse,
+  .rd-app-dragbar,
+  .rd-app-capsule,
+  .rd-app-actions,
+  .rd-app-wincontrols {
+    display: none !important;
+  }
+
+  #main-outlet-wrapper {
+    display: block !important;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #main-outlet {
+    padding: 0 !important;
+  }
+
+  .login-fullpage,
+  .signup-fullpage {
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .login-body,
+  .signup-body {
+    max-width: none;
+    padding: 36px 36px 28px;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}
