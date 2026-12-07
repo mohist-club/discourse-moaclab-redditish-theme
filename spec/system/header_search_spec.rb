@@ -24,7 +24,8 @@ RSpec.describe "Header search compatibility", system: true do
         const mark = getComputedStyle(document.querySelector('.d-header .search-icon'), '::before');
         return { background: style.backgroundColor, border: style.borderTopWidth,
                  radius: style.borderTopLeftRadius, placeholder: input.placeholder,
-                 align: getComputedStyle(input).textAlign, mark: mark.width };
+                 align: getComputedStyle(input).textAlign, mark: mark.width,
+                 advanced: getComputedStyle(document.querySelector('.d-header .show-advanced-search')).display };
       })()
     JS
     # Solid pill with the brand mark and a centered placeholder.
@@ -34,6 +35,7 @@ RSpec.describe "Header search compatibility", system: true do
     expect(search_style["placeholder"]).to eq("Search Moaclab")
     expect(search_style["align"]).to eq("center")
     expect(search_style["mark"]).to eq("24px")
+    expect(search_style["advanced"]).to eq("none")
 
     page.execute_script(<<~JS)
       const wrapper = document.querySelector('.d-header .contents > .floating-search-input-wrapper');

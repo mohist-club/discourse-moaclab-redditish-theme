@@ -120,7 +120,11 @@ body:not(.admin-interface) .d-header {
     }
 
     // The advanced-search slider only appears while the search is open.
-    .search-menu:not(:focus-within) .show-advanced-search {
+    // Specific enough to beat the Header Search component's inline-flex rule.
+    .search-banner-inner.wrap
+      .search-menu:not(:focus-within)
+      .searching
+      .show-advanced-search {
       display: none;
     }
 
@@ -189,6 +193,7 @@ html.moaclab-search-mark
   &::before {
     content: "";
     box-sizing: border-box;
+    flex: none;
     width: 24px;
     height: 24px;
     border-radius: 50%;

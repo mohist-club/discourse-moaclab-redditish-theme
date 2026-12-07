@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.13.0`
+版本 / Version：`1.13.1`
+
+## 1.13.1
+
+- 修正：搜索框未展开时隐藏右侧高级搜索按钮（原规则被 Header Search 组件覆盖）；品牌标固定 24px 不被压缩。
+- Fix: hide the advanced-search button while the search is closed (the Header Search component's rule won before), and keep the brand mark at 24px.
 
 ## 1.13.0
 
