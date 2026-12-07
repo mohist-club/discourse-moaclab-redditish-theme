@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.1`
+版本 / Version：`1.17.2`
+
+## 1.17.2
+
+- 客户端侧栏和网页版一致：「发帖」改成网页顶栏「+ 发帖」的样式（透明底、20px 图标、悬停浅灰胶囊），图标对齐下面导航行的图标列；侧栏底色改回网页的白底，选中行和网页一样是浅灰圆角块。/ Client sidebar matches the web theme: Create looks like the web header's "+ Create" and lines up with the rows' icons; the sidebar is white like on the web, so the selected row looks the same.
 
 ## 1.17.1
 
