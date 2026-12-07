@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.1`
+版本 / Version：`1.17.2`
+
+## 1.17.2
+
+- 客户端整体对齐网页版：内容区底色改成网页的白底（之前两侧透出玻璃显成灰色），只有侧栏透出液态玻璃；「发帖」改成网页顶栏「+ 发帖」的样式（透明底、20px 图标、悬停浅灰胶囊），图标对齐导航行；选中行和网页一样是浅灰圆角块；侧栏底部去掉白色渐隐和底色，只留一条细线；未选中的标签悬停有浅底；不再显示管理员的性能计时。/ Client matches the web theme: white content backdrop with glass only behind the sidebar, the web header's Create style, the same selected row, no white fade at the sidebar foot, tab hover, no admin profiler timings.
 
 ## 1.17.1
 

@@ -90,8 +90,8 @@ html.moaclab-desktop:has(> body.rd-app) {
     top: 0;
     height: 100dvh;
     margin-top: -$rd-app-bar;
-    border-right: 1px solid var(--moaclab-line);
-    background: var(--moaclab-surface);
+    border-right: 1px solid var(--moaclab-sidebar-divider);
+    background: var(--moaclab-canvas);
   }
 
   body.rd-app:not(.admin-interface) .sidebar-container {
@@ -109,18 +109,18 @@ html.moaclab-desktop:has(> body.rd-app) {
     ):has(> body.rd-app) {
     background: transparent;
 
+    // the content's own backdrop, right of the sidebar, in the web
+    // page's colour. On body itself (common.scss clears body
+    // background-image with !important, hence ours); the html is
+    // transparent, so this paints the whole window.
     body.rd-app {
-      background: transparent;
-
-      // the content's own backdrop, right of the sidebar
-      &::after {
-        content: "";
-        position: fixed;
-        inset: 0 0 0 var(--rd-app-left);
-        z-index: -1;
-        background: var(--secondary);
-        pointer-events: none;
-      }
+      background-color: transparent !important;
+      background-image: linear-gradient(
+        to right,
+        transparent var(--rd-app-left),
+        var(--redditish-bg-color, var(--moaclab-canvas)) var(--rd-app-left)
+      ) !important;
+      background-attachment: fixed;
     }
 
     body.rd-app:not(.admin-interface) .sidebar-wrapper {
@@ -141,7 +141,9 @@ html.moaclab-desktop:has(> body.rd-app) {
     display: flex;
     flex: none;
     flex-direction: column;
-    padding: 0 12px 8px;
+
+    // same side insets as the sidebar rows (.sidebar-sections)
+    padding: 0 24px 4px 12px;
     user-select: none;
   }
 
@@ -162,7 +164,7 @@ html.moaclab-desktop:has(> body.rd-app) {
     display: block;
     width: 92px;
     height: 18px;
-    margin: 4px 10px 12px;
+    margin: 4px 16px 12px;
 
     &::before,
     &::after {
@@ -190,31 +192,33 @@ html.moaclab-desktop:has(> body.rd-app) {
     }
   }
 
+  // looks like the web header's "+ 发帖" (.moaclab-header-create__button),
+  // with its icon in the sidebar rows' icon column
   .rd-app-create {
     display: flex;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
-    height: 34px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 16px;
     border: 0;
-    border-radius: 17px;
-    background: rgb(127 127 127 / 14%);
+    border-radius: 20px;
+    background: transparent;
     color: var(--moaclab-ink);
-    font: 600 13px / 1 var(--font-family);
+    font: 600 14px / 1 var(--font-family);
     cursor: pointer;
 
     &:hover {
-      background: rgb(127 127 127 / 22%);
+      background: var(--moaclab-pill);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--moaclab-ink);
-      outline-offset: 2px;
+      outline: 2px solid var(--moaclab-muted);
+      outline-offset: -2px;
     }
   }
 
   .rd-app-create__ico {
-    @include rd-app-glyph($rd-app-plus, 15px);
+    @include rd-app-glyph($rd-app-plus, 20px);
   }
 
   // ---- the solid top bar, right of the sidebar; drags the window ----
@@ -361,6 +365,7 @@ html.moaclab-desktop:has(> body.rd-app) {
   font-size: 13px;
 
   &:hover {
+    background: rgb(127 127 127 / 10%);
     color: var(--moaclab-ink);
   }
 
@@ -730,9 +735,27 @@ body.rd-auth-embed {
   }
 }
 
-// Discourse's mini profiler (admins only) sits top right, under the
-// account capsule: move it to the bottom right in the client
+// Discourse's mini profiler timings (admins only) are noise in the
+// client window
 body.rd-app .profiler-results {
-  top: auto !important;
-  bottom: 0 !important;
+  display: none !important;
+}
+
+// the sidebar footer (add section, keyboard shortcuts): no white
+// fade or fill over the glass
+@media (width >= 768px) {
+  body.rd-app:not(.admin-interface) .sidebar-wrapper {
+    .sidebar-footer-wrapper {
+      background: transparent;
+
+      .sidebar-footer-container {
+        border-top: 1px solid var(--moaclab-line);
+        background: transparent;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
 }
