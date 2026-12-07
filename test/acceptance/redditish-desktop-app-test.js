@@ -4,8 +4,12 @@ import { cloneJSON } from "discourse/lib/object";
 import discoveryFixture from "discourse/tests/fixtures/discovery-fixtures";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
-function fakeClient(platform = "macos") {
-  const commands = [];
+const commands = [];
+
+// The client's bridge must exist before the app boots (theme initializers
+// run then), so each module installs it in a beforeEach hook.
+function fakeClient(platform) {
+  commands.length = 0;
   window.moaclabDesktop = {
     platform,
     version: "0.2.0",
@@ -24,12 +28,10 @@ function fakeClient(platform = "macos") {
     toggleMaximize() {},
     close() {},
   };
-  return commands;
 }
 
-acceptance("Redditish Theme | desktop client mode", function (needs) {
+function clientModule(platform, needs) {
   needs.user();
-
   needs.pretender((server, helper) => {
     server.get("/leaderboard/1.json", () =>
       helper.response({ leaderboard: { id: 1 }, users: [] })
@@ -38,7 +40,9 @@ acceptance("Redditish Theme | desktop client mode", function (needs) {
       helper.response(cloneJSON(discoveryFixture["/latest.json"]))
     );
   });
-
+  if (platform) {
+    needs.hooks.beforeEach(() => fakeClient(platform));
+  }
   needs.hooks.afterEach(function () {
     delete window.moaclabDesktop;
     try {
@@ -48,9 +52,12 @@ acceptance("Redditish Theme | desktop client mode", function (needs) {
       // storage blocked
     }
   });
+}
+
+acceptance("Redditish Theme | desktop client mode (macOS)", function (needs) {
+  clientModule("macos", needs);
 
   test("draws the client chrome inside the client", async function (assert) {
-    const commands = fakeClient();
     await visit("/latest");
 
     assert.dom(document.body).hasClass("rd-app");
@@ -66,14 +73,21 @@ acceptance("Redditish Theme | desktop client mode", function (needs) {
     assert.dom(document.body).hasClass("rd-app-sidebar-collapsed");
     assert.dom(".rd-app-tabs .rd-app-btn--sidebar").exists();
   });
+});
+
+acceptance("Redditish Theme | desktop client mode (Windows)", function (needs) {
+  clientModule("windows", needs);
 
   test("adds window buttons on Windows", async function (assert) {
-    fakeClient("windows");
     await visit("/latest");
 
     assert.dom(document.body).hasClass("rd-app--windows");
     assert.dom(".rd-app-wincontrols .rd-app-wc").exists({ count: 3 });
   });
+});
+
+acceptance("Redditish Theme | desktop client mode (browser)", function (needs) {
+  clientModule(null, needs);
 
   test("changes nothing in a browser", async function (assert) {
     await visit("/latest");
