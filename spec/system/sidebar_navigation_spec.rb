@@ -16,6 +16,27 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     )
   end
 
+  it "draws category emoji as line icons and hides header extras" do
+    events =
+      Fabricate(:category, name: "Events", style_type: "emoji", emoji: "spiral_calendar")
+    SiteSetting.default_navigation_menu_categories = "#{category.id}|#{events.id}"
+    visit("/latest")
+
+    prefix = ".sidebar-wrapper .sidebar-section-link-prefix.emoji"
+    expect(page).to have_css("#{prefix} img", visible: :all)
+    icon = page.evaluate_script(<<~JS)
+      (() => {
+        const prefix = document.querySelector(#{prefix.to_json});
+        return { mask: getComputedStyle(prefix, '::before').maskImage,
+                 emoji: getComputedStyle(prefix.querySelector('img')).visibility };
+      })()
+    JS
+    expect(icon["mask"]).to include("calendar")
+    expect(icon["emoji"]).to eq("hidden")
+
+    expect(page).to have_no_css(".sidebar-section-header-global-indicator", visible: true)
+  end
+
   it "uses an outline for neutral category icons and the native glyph when selected" do
     visit("/latest")
 
@@ -116,7 +137,7 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     expect(appearance["radius"]).to eq(%w[8px 8px 8px 8px])
     expect(appearance["dividers"]).not_to be_empty
     expect(appearance["dividers"]).to all(
-      eq("content" => '""', "height" => "1px", "inset" => "16px", "border" => "0px"),
+      eq("content" => '""', "height" => "1px", "inset" => "0px", "border" => "0px"),
     )
   end
 

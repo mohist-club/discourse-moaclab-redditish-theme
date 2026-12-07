@@ -50,8 +50,41 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
     }
   }
 
+  // Category emoji (e.g. 活动, 管理人员) become line icons so the list keeps
+  // one icon style. Unknown emoji fall back to a folder.
+  .sidebar-section-link-prefix.emoji {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--moaclab-sidebar-ink);
+      mask: url($sidebar-folder-open) center / 20px 20px no-repeat;
+      pointer-events: none;
+    }
+
+    img {
+      visibility: hidden;
+    }
+
+    &:has(img:is([alt*="calendar"], [alt="date"]))::before {
+      mask-image: url($sidebar-calendar-days);
+    }
+
+    &:has(
+        img:is(
+          [alt*="shield"],
+          [alt*="lock"],
+          [alt*="guard"],
+          [alt*="police"],
+          [alt*="key"]
+        )
+      )::before {
+      mask-image: url($sidebar-shield);
+    }
+  }
+
   .sidebar-section-link:is(.active, .exact-url-match, [aria-current="page"]) {
-    .sidebar-section-link-prefix {
+    .sidebar-section-link-prefix:not(.emoji) {
       &::before {
         display: none;
       }
@@ -144,9 +177,14 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
     padding-inline-end: 44px;
     border-radius: 8px;
 
+    // Headers stay flat: no row highlight, only the text darkens on hover.
     &:hover,
     &:focus-within {
-      background: var(--moaclab-surface);
+      background: transparent;
+
+      .sidebar-section-header {
+        color: var(--moaclab-ink);
+      }
     }
 
     .sidebar-section-header {
@@ -167,7 +205,9 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
       white-space: nowrap;
     }
 
+    // Admin-only "shown to everyone" globe; the reference has no header icons.
     .sidebar-section-header-global-indicator {
+      display: none !important;
       order: 1;
       flex: 0 0 auto;
       margin: 0 8px;
@@ -195,6 +235,31 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
         width: 16px;
         height: 16px;
         color: var(--moaclab-muted);
+      }
+
+      // One chevron for every section: down when collapsed, up when open.
+      .d-icon-angle-right {
+        transform: rotate(90deg);
+      }
+
+      .d-icon-angle-down {
+        transform: rotate(180deg);
+      }
+    }
+
+    // Edit / more buttons only appear when the header is hovered or focused.
+    @media (hover: hover) {
+      .sidebar-section-header-button,
+      .sidebar-section-header-dropdown {
+        opacity: 0;
+      }
+
+      &:hover,
+      &:focus-within {
+        .sidebar-section-header-button,
+        .sidebar-section-header-dropdown {
+          opacity: 1;
+        }
       }
     }
 
