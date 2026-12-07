@@ -9,9 +9,11 @@ RSpec.describe "Homepage sidebar", system: true do
     page.current_window.resize_to(1440, 700)
   end
 
-  it "keeps only the recent topics and leaderboard group sticky" do
+  it "drops the welcome card and keeps the recent topics and leaderboard group sticky" do
     visit("/latest")
-    expect(page).to have_css(".custom-right-sidebar_welcome")
+    expect(page).to have_css(".moaclab-home-sidebar-sticky")
+    expect(page).to have_no_css(".custom-right-sidebar_welcome")
+    expect(page).to have_no_css("#custom-create-topic")
 
     initial = page.evaluate_script(<<~JS)
       (() => {
@@ -30,23 +32,20 @@ RSpec.describe "Homepage sidebar", system: true do
       current = page.evaluate_script(<<~JS)
         (() => {
           const rect = document.querySelector('.moaclab-home-sidebar-sticky').getBoundingClientRect();
-          const welcome = document.querySelector('.custom-right-sidebar_welcome');
-          return { top: rect.top, left: rect.left, width: rect.width, scroll: window.scrollY,
-                   welcomeBottom: welcome.getBoundingClientRect().bottom };
+          return { top: rect.top, left: rect.left, width: rect.width, scroll: window.scrollY };
         })()
       JS
       expect(current["scroll"]).to be > 0
       expect(current["top"]).to be_within(1).of(initial["threshold"])
       expect(current["left"]).to be_within(1).of(initial["left"])
       expect(current["width"]).to be_within(1).of(initial["width"])
-      expect(current["welcomeBottom"]).to be < 0
     end
   end
 
   it "does not create an internal scrollbar even in a tall desktop window" do
     page.current_window.resize_to(1440, 1000)
     visit("/latest")
-    expect(page).to have_css(".custom-right-sidebar_welcome")
+    expect(page).to have_css(".moaclab-home-sidebar-sticky")
     page.execute_script(<<~JS)
       const sidebar = document.querySelector('.custom-right-sidebar');
       const module = document.createElement('div');
@@ -75,7 +74,7 @@ RSpec.describe "Homepage sidebar", system: true do
   it "keeps the right column hidden on small screens" do
     page.current_window.resize_to(390, 844)
     visit("/latest")
-    expect(page).to have_css(".custom-right-sidebar_welcome", visible: :all)
+    expect(page).to have_css(".moaclab-home-sidebar-sticky", visible: :all)
     expect(page).to have_no_css(".custom-right-sidebar", visible: true)
   end
 end

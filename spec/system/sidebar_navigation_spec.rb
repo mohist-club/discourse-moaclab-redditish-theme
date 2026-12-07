@@ -104,13 +104,20 @@ RSpec.describe "Sidebar navigation appearance", system: true do
           inset: selected.getBoundingClientRect().left - sidebar.getBoundingClientRect().left,
           radius: [style.borderTopLeftRadius, style.borderBottomLeftRadius,
                    style.borderTopRightRadius, style.borderBottomRightRadius],
-          dividers: sections.map(row => getComputedStyle(row.parentElement).borderTopWidth)
+          dividers: sections.map(row => {
+            const line = getComputedStyle(row.parentElement, '::before');
+            return { content: line.content, height: line.height,
+                     inset: line.marginLeft, border: getComputedStyle(row.parentElement).borderTopWidth };
+          })
         };
       })()
     JS
     expect(appearance["inset"]).to be >= 12
     expect(appearance["radius"]).to eq(%w[8px 8px 8px 8px])
-    expect(appearance["dividers"]).to all(eq("1px"))
+    expect(appearance["dividers"]).not_to be_empty
+    expect(appearance["dividers"]).to all(
+      eq("content" => '""', "height" => "1px", "inset" => "16px", "border" => "0px"),
+    )
   end
 
   it "aligns carets at the right edge without blocking native admin controls" do

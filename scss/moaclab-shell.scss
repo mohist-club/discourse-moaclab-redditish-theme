@@ -376,10 +376,19 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
     padding: 0;
     margin: 0 0 12px;
 
+    // Sections are separated by an inset hairline, like the reference sidebar.
     &:has(> .sidebar-section-header-wrapper) {
       margin: 0;
-      padding-block: 8px;
-      border-top: 1px solid var(--moaclab-line);
+      padding-block: 0 8px;
+      border-top: 0;
+
+      &::before {
+        content: "";
+        display: block;
+        height: 1px;
+        margin: 0 16px 12px;
+        background: var(--moaclab-line);
+      }
     }
   }
 
@@ -422,8 +431,8 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
     &.exact-url-match,
     &[aria-current="page"],
     &.sidebar-more-section-trigger[aria-expanded="true"] {
-      background: var(--moaclab-sidebar-active);
-      color: var(--moaclab-sidebar-ink);
+      background: var(--moaclab-pill);
+      color: var(--moaclab-ink);
       font-weight: 400;
 
       &:hover {
@@ -466,8 +475,11 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
 
     .sidebar-section-header {
       min-height: 40px;
-      font-size: 14px;
-      font-weight: 400;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 16px;
+      text-transform: uppercase;
       color: var(--moaclab-muted);
     }
 

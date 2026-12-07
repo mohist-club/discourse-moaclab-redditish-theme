@@ -19,7 +19,16 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.10.1`
+版本 / Version：`1.11.0`
+
+## 1.11.0
+
+- 左侧边栏按参考图细化：分区之间用内缩分隔线，分区标题改为大写、加字距的灰色小字，选中行用浅灰圆角底；工作室列表头像 32px，「全部工作室」和「显示全部」与名称对齐，星标改为灰色描边、关注后为深色。
+- 顶部菜单栏右侧新增「发帖」按钮（设置 `header_create_topic_button`），未登录用户点击弹出登录；手机端只显示加号。
+- 首页右侧去掉「欢迎 / 新建话题」模块，只保留最近话题和排行榜。
+- Sidebar polish after the reference: inset dividers between sections, uppercase letter-spaced section headers, light grey rounded active row, 32px studio logos with aligned "All studios" and "Show all" rows, muted outline stars.
+- New header "Create" button (setting `header_create_topic_button`); guests are asked to log in, mobile shows the plus icon only.
+- Removed the homepage right-column welcome / new topic card; recent topics and the leaderboard stay.
 
 ## 1.10.1
 
