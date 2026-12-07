@@ -17,8 +17,7 @@ RSpec.describe "Sidebar navigation appearance", system: true do
   end
 
   it "draws category emoji as line icons and hides header extras" do
-    events =
-      Fabricate(:category, name: "Events", style_type: "emoji", emoji: "spiral_calendar")
+    events = Fabricate(:category, name: "Events", style_type: "emoji", emoji: "spiral_calendar")
     SiteSetting.default_navigation_menu_categories = "#{category.id}|#{events.id}"
     visit("/latest")
 
