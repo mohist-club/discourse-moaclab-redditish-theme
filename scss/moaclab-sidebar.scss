@@ -253,3 +253,93 @@ body:not(.admin-interface) .hamburger-panel:has(.sidebar-hamburger-dropdown) {
     }
   }
 }
+
+// Studios section: category logos as round prefixes and a follow star.
+body:not(.admin-interface)
+  :is(.sidebar-wrapper, .sidebar-hamburger-dropdown)
+  .sidebar-section-wrapper[data-section-name="moaclab-studios"] {
+  .sidebar-section-link-wrapper .sidebar-section-link {
+    position: relative;
+  }
+
+  .moaclab-studio-link {
+    min-height: 40px;
+
+    .sidebar-section-link-prefix.moaclab-studio-logo {
+      width: 28px;
+      height: 28px;
+      margin-right: 10px;
+
+      img,
+      .prefix-text {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--moaclab-pill);
+      }
+
+      .prefix-text {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--moaclab-ink);
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .moaclab-studio-star {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 -6px 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--moaclab-sidebar-ink);
+    cursor: pointer;
+
+    .d-icon {
+      width: 18px;
+      height: 18px;
+      color: currentcolor;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--moaclab-pill);
+    }
+
+    &:disabled {
+      cursor: progress;
+      opacity: 0.6;
+    }
+  }
+
+  .sidebar-section-link.moaclab-studios-more {
+    color: var(--tertiary);
+    font-weight: 600;
+  }
+
+  .moaclab-studios-toggle {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}

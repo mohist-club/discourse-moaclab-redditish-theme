@@ -19,7 +19,15 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.9.11`
+版本 / Version：`1.10.0`
+
+## 1.10.0
+
+- 信息流卡片改为社区信息流版式：开头是类别 logo、名称、作者、时间和「关注」，右上角「更多」菜单（复制链接、进入类别、查看作者）；标题加大，显示标签；底部胶囊按钮依次为点赞、评论、收藏、分享。
+- Feed cards now lead with the category (logo, name, author, time, Follow) and a More menu (copy link, open category, view author); larger titles, visible tags, and a pill row of like, replies, bookmark and share.
+- 左侧边栏新增「工作室」分区：列出「键盘/键帽」的子类别，圆形 logo、星标关注（原生「关注」级别），已关注的排在前面，默认显示 10 个，可展开全部。
+- New Studios sidebar section listing the subcategories of Keyboards/Keycaps with round logos and a star that sets the native Watching level; followed studios come first, 10 shown by default with Show all.
+- 新增设置 / New settings：`feed_card_community_header`、`feed_card_bookmark_button`、`sidebar_studios_enabled`、`sidebar_studios_category_id`、`sidebar_studios_count`。
 
 ## 1.9.11
 

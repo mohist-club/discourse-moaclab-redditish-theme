@@ -67,7 +67,40 @@ community_discord_url:
     en: "Discord invite URL. Leave blank to hide Discord from the floating community menu."
     zh_CN: "Discord 邀请链接；留空时不会在悬浮社区入口中显示 Discord。"
 
+feed_card_community_header:
+  default: true
+  description:
+    en: "Feed cards lead with the topic's category (logo, name, follow button) followed by the author and time. Turn off to lead with the author."
+    zh_CN: "信息流卡片以话题所在类别开头（logo、名称、关注按钮），后接作者和时间。关闭后恢复以作者开头。"
+
+feed_card_bookmark_button:
+  default: true
+  description:
+    en: "Show a bookmark button in the feed card action row."
+    zh_CN: "在信息流卡片底部按钮行显示收藏按钮。"
+
+sidebar_studios_enabled:
+  default: true
+  description:
+    en: "Show a Studios section in the left sidebar listing the subcategories of the category below."
+    zh_CN: "在左侧边栏显示「工作室」分区，列出下方类别的子类别。"
+
+sidebar_studios_category_id:
+  default: 13
+  min: 1
+  description:
+    en: "ID of the parent category whose subcategories are listed as studios (13 is Keyboards/Keycaps)."
+    zh_CN: "作为工作室列表来源的父类别 ID（13 为「键盘/键帽」）。"
+
+sidebar_studios_count:
+  default: 10
+  min: 1
+  max: 50
+  description:
+    en: "Number of studios shown before \"Show all\". Followed studios are listed first."
+    zh_CN: "「显示全部」之前显示的工作室数量，已关注的工作室排在最前。"
+
 svg_icons:
-  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star"
+  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large"
   type: list
   list_type: compact
