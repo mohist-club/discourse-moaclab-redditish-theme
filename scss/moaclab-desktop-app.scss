@@ -109,18 +109,18 @@ html.moaclab-desktop:has(> body.rd-app) {
     ):has(> body.rd-app) {
     background: transparent;
 
+    // the content's own backdrop, right of the sidebar, in the web
+    // page's colour. On body itself (common.scss clears body
+    // background-image with !important, hence ours); the html is
+    // transparent, so this paints the whole window.
     body.rd-app {
-      background: transparent;
-
-      // the content's own backdrop, right of the sidebar
-      &::after {
-        content: "";
-        position: fixed;
-        inset: 0 0 0 var(--rd-app-left);
-        z-index: -1;
-        background: var(--secondary);
-        pointer-events: none;
-      }
+      background-color: transparent !important;
+      background-image: linear-gradient(
+        to right,
+        transparent var(--rd-app-left),
+        var(--redditish-bg-color, var(--moaclab-canvas)) var(--rd-app-left)
+      ) !important;
+      background-attachment: fixed;
     }
 
     body.rd-app:not(.admin-interface) .sidebar-wrapper {
@@ -141,6 +141,7 @@ html.moaclab-desktop:has(> body.rd-app) {
     display: flex;
     flex: none;
     flex-direction: column;
+
     // same side insets as the sidebar rows (.sidebar-sections)
     padding: 0 24px 4px 12px;
     user-select: none;
@@ -364,6 +365,7 @@ html.moaclab-desktop:has(> body.rd-app) {
   font-size: 13px;
 
   &:hover {
+    background: rgb(127 127 127 / 10%);
     color: var(--moaclab-ink);
   }
 
@@ -733,9 +735,27 @@ body.rd-auth-embed {
   }
 }
 
-// Discourse's mini profiler (admins only) sits top right, under the
-// account capsule: move it to the bottom right in the client
+// Discourse's mini profiler timings (admins only) are noise in the
+// client window
 body.rd-app .profiler-results {
-  top: auto !important;
-  bottom: 0 !important;
+  display: none !important;
+}
+
+// the sidebar footer (add section, keyboard shortcuts): no white
+// fade or fill over the glass
+@media (width >= 768px) {
+  body.rd-app:not(.admin-interface) .sidebar-wrapper {
+    .sidebar-footer-wrapper {
+      background: transparent;
+
+      .sidebar-footer-container {
+        border-top: 1px solid var(--moaclab-line);
+        background: transparent;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
 }
