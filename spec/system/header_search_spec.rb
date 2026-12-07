@@ -88,6 +88,25 @@ RSpec.describe "Header search compatibility", system: true do
     ).to be > 100
   end
 
+  it "shows the header logo as the brand-colored text wordmark" do
+    SiteSetting.logo = Fabricate(:upload)
+    visit("/latest")
+    expect(page).to have_css(".d-header img#site-logo", visible: :all)
+
+    logo = page.evaluate_script(<<~JS)
+      (() => {
+        const img = document.querySelector('.d-header img#site-logo');
+        const link = getComputedStyle(img.closest('a'));
+        return { opacity: getComputedStyle(img).opacity, height: getComputedStyle(img).height,
+                 color: link.backgroundColor, mask: link.maskImage };
+      })()
+    JS
+    expect(logo["opacity"]).to eq("0")
+    expect(logo["height"]).to eq("22px")
+    expect(logo["color"]).to eq("rgb(242, 95, 95)")
+    expect(logo["mask"]).to start_with("url(")
+  end
+
   it "separates the fixed header with a line instead of a shadow" do
     visit("/c/#{category.slug}/#{category.id}")
     find(".d-header").hover

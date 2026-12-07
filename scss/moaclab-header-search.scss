@@ -219,3 +219,24 @@ html.moaclab-search-mark-text
   color: var(--moaclab-canvas);
   font: 700 13px / 1 var(--font-family);
 }
+
+// Text-only wordmark in the brand color (setting header_wordmark). The logo
+// image stays in place, transparent, so links and alt text keep working.
+html.moaclab-wordmark
+  body:not(.admin-interface)
+  .d-header
+  .title
+  a:has(> img#site-logo:is(.logo-big, .logo-mobile)) {
+  display: inline-flex;
+  align-items: center;
+  background: var(--moaclab-wordmark-color, #f25f5f);
+  mask: url($moaclab-wordmark) left center / contain no-repeat;
+
+  img#site-logo {
+    width: 142px;
+    max-width: none;
+    height: 22px;
+    max-height: none;
+    opacity: 0;
+  }
+}
