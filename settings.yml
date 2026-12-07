@@ -79,6 +79,18 @@ feed_card_bookmark_button:
     en: "Show a bookmark button in the feed card action row."
     zh_CN: "在信息流卡片底部按钮行显示收藏按钮。"
 
+header_wordmark:
+  default: true
+  description:
+    en: "Show the header logo as the text-only moaclab wordmark in the brand color below (the uploaded site logo stays for email and sharing)."
+    zh_CN: "顶栏 logo 只显示 moaclab 文字字标，颜色见下一项（后台上传的站点 logo 仍用于邮件和分享）。"
+
+header_wordmark_color:
+  default: "#F25F5F"
+  description:
+    en: "Wordmark color as a hex value. Brand colors: keycap red #F25F5F, switch teal #25A7A3."
+    zh_CN: "字标颜色（十六进制）。品牌色：键帽红 #F25F5F、轴体青 #25A7A3。"
+
 header_search_brand_mark:
   default: true
   description:

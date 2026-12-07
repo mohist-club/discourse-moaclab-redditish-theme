@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.13.1`
+版本 / Version：`1.14.0`
+
+## 1.14.0
+
+- 顶栏 logo 按 Reddit 做法只显示 moaclab 文字字标，用键帽红 #F25F5F（设置 `header_wordmark`、`header_wordmark_color`）；后台上传的站点 logo 不变，仍用于邮件和分享。
+- Header logo is now the text-only moaclab wordmark in keycap red #F25F5F (settings `header_wordmark`, `header_wordmark_color`); the uploaded site logo is untouched for email and sharing.
 
 ## 1.13.1
 
