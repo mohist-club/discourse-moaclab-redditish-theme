@@ -45,7 +45,7 @@ RSpec.describe "Sidebar navigation appearance", system: true do
                  gutter: getComputedStyle(document.querySelector('.sidebar-wrapper .sidebar-sections')).scrollbarGutter };
       })()
     JS
-    expect(layout["order"].first(3)).to eq(%w[community More moaclab-studios])
+    expect(layout["order"].first(3)).to eq(%w[community more moaclab-studios])
     expect(layout["gutter"]).to eq("stable")
   end
 
