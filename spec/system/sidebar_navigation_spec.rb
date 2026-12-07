@@ -16,6 +16,30 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     )
   end
 
+  it "draws category emoji as line icons and hides header extras" do
+    events = Fabricate(:category, name: "Events", style_type: "emoji", emoji: "spiral_calendar")
+    party = Fabricate(:category, name: "Party", style_type: "emoji", emoji: "tada")
+    SiteSetting.default_navigation_menu_categories = [category, events, party].map(&:id).join("|")
+    visit("/latest")
+
+    prefix = ".sidebar-wrapper .sidebar-section-link-prefix.emoji"
+    expect(page).to have_css("#{prefix} img", count: 2, visible: :all)
+    icons = page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(#{prefix.to_json})].map(prefix => ({
+        name: prefix.querySelector('img').alt,
+        mask: getComputedStyle(prefix, '::before').maskImage,
+        emoji: getComputedStyle(prefix.querySelector('img')).visibility
+      }))
+    JS
+    expect(icons.map { |icon| icon["emoji"] }).to all(eq("hidden"))
+    expect(icons.map { |icon| icon["mask"] }).to all(start_with("url("))
+    calendar = icons.find { |icon| icon["name"].include?("calendar") }
+    fallback = icons.find { |icon| icon["name"].include?("tada") }
+    expect(calendar["mask"]).not_to eq(fallback["mask"])
+
+    expect(page).to have_no_css(".sidebar-section-header-global-indicator", visible: true)
+  end
+
   it "uses an outline for neutral category icons and the native glyph when selected" do
     visit("/latest")
 
@@ -116,7 +140,7 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     expect(appearance["radius"]).to eq(%w[8px 8px 8px 8px])
     expect(appearance["dividers"]).not_to be_empty
     expect(appearance["dividers"]).to all(
-      eq("content" => '""', "height" => "1px", "inset" => "16px", "border" => "0px"),
+      eq("content" => '""', "height" => "1px", "inset" => "0px", "border" => "0px"),
     )
   end
 

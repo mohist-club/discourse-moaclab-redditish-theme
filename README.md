@@ -19,7 +19,14 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.11.0`
+版本 / Version：`1.11.1`
+
+## 1.11.1
+
+- 信息流卡片行距收紧调匀：上下内边距 12px，头部、标题、图片、按钮之间统一 8px；标题行高 24px，按钮高度 36px。
+- Tighter, even feed card spacing: 12px top and bottom padding, a uniform 8px between header, title, image and actions; 24px title line height and 36px action pills.
+- 侧边栏细节：分区标题去掉管理员才看到的地球图标，悬停不再出现灰底块，「编辑 / 更多」按钮只在悬停时出现；所有分区统一用上下箭头（展开向上、收起向下），不再混用「>」；类别里的 emoji 图标（活动、管理人员等）改画成同风格的线性图标；分隔线和行同宽对齐。
+- Sidebar details: no admin globe on section headers, no grey block on header hover, edit/more buttons only on hover; one chevron style for every section; category emoji drawn as matching line icons; dividers aligned with rows.
 
 ## 1.11.0
 
