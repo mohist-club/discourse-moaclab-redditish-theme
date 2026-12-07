@@ -9,17 +9,22 @@ import { i18n } from "discourse-i18n";
 
 // Rendered as the sidebar link suffix, so it sits inside the link: stop the
 // click before it navigates. Following = the native "Watching" level.
+// Core renders suffix components as <@suffixComponent @suffixArgs=... />.
 export default class StudioStar extends Component {
   @tracked saving = false;
 
+  get options() {
+    return this.args.suffixArgs || {};
+  }
+
   get followed() {
-    return this.args.isFollowed?.(this.args.category);
+    return this.options.isFollowed?.(this.options.category);
   }
 
   get label() {
     return i18n(
       themePrefix(this.followed ? "studios_unfollow" : "studios_follow"),
-      { name: this.args.category.name }
+      { name: this.options.category?.name }
     );
   }
 
@@ -27,15 +32,15 @@ export default class StudioStar extends Component {
   async toggle(event) {
     event.preventDefault();
     event.stopPropagation();
-    if (this.saving) {
+    if (this.saving || !this.options.category) {
       return;
     }
     this.saving = true;
     try {
-      await this.args.category.setNotification(
+      await this.options.category.setNotification(
         this.followed ? NotificationLevels.REGULAR : NotificationLevels.WATCHING
       );
-      this.args.onChange?.();
+      this.options.onChange?.();
     } catch (error) {
       popupAjaxError(error);
     } finally {
