@@ -17,6 +17,16 @@ export default apiInitializer((api) => {
   }
 
   const site = api.container.lookup("service:site");
+  const router = api.container.lookup("service:router");
+
+  // Links built from href get no active class from core, so mark the row
+  // for the page being viewed, the same way the main navigation does.
+  const isCurrent = (path) => {
+    const current = (router.currentURL || "").split(/[?#]/)[0];
+    const target = path.replace(/\/+$/, "");
+    return current === target || current.startsWith(`${target}/`);
+  };
+  const linkClass = (base, path) => (isCurrent(path) ? `${base} active` : base);
   const parentId = () => Number(settings.sidebar_studios_category_id);
   const limit = () => Number(settings.sidebar_studios_count) || 10;
 
@@ -33,7 +43,7 @@ export default apiInitializer((api) => {
         }
 
         get classNames() {
-          return "moaclab-studio-link";
+          return linkClass("moaclab-studio-link", this.category.url);
         }
 
         get href() {
@@ -71,11 +81,17 @@ export default apiInitializer((api) => {
         }
 
         get name() {
-          return "moaclab-studios-all";
+          return linkClass(
+            "moaclab-studios-all",
+            `${this.parent.url}/subcategories`
+          );
         }
 
         get classNames() {
-          return "moaclab-studios-all";
+          return linkClass(
+            "moaclab-studios-all",
+            `${this.parent.url}/subcategories`
+          );
         }
 
         get href() {

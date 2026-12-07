@@ -194,10 +194,10 @@ html.moaclab-search-mark
     content: "";
     box-sizing: border-box;
     flex: none;
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: var(--moaclab-canvas) var(--moaclab-search-mark) center / 16px
+    background: var(--moaclab-canvas) var(--moaclab-search-mark) center / 22px
       no-repeat;
   }
 
@@ -206,7 +206,7 @@ html.moaclab-search-mark
   }
 }
 
-// No small logo uploaded: a text initial sized to sit with the 14px placeholder.
+// No small logo uploaded: a text initial sized to fill the 28px circle.
 html.moaclab-search-mark-text
   body:not(.admin-interface)
   .d-header
@@ -217,7 +217,7 @@ html.moaclab-search-mark-text
   place-items: center;
   background: var(--moaclab-ink);
   color: var(--moaclab-canvas);
-  font: 700 13px / 1 var(--font-family);
+  font: 700 15px / 1 var(--font-family);
 }
 
 // Text-only wordmark in the brand color (setting header_wordmark). The logo

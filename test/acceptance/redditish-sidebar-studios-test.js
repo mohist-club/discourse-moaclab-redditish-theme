@@ -19,7 +19,7 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
     server.get("/read.json", () =>
       helper.response(cloneJSON(discoveryFixture["/latest.json"]))
     );
-    server.get("/c/:slug/:id/l/latest.json", () =>
+    const latest = () =>
       helper.response({
         users: [],
         topic_list: {
@@ -29,7 +29,11 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
             category_id: categoryId,
           })),
         },
-      })
+      });
+    server.get("/c/:slug/:id/l/latest.json", latest);
+    // A studio's own page needs a complete topic list payload.
+    server.get("/c/:parent/:slug/:id/l/latest.json", () =>
+      helper.response(cloneJSON(discoveryFixture["/latest.json"]))
     );
   });
 
@@ -84,5 +88,19 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
 
     assert.dom(STUDIO).exists({ count: 1 });
     assert.dom(`${SECTION} .moaclab-studios-more`).doesNotExist();
+  });
+
+  test("fills the row of the studio being viewed", async function (assert) {
+    const studios = useFixtureParent(this.container);
+    settings.sidebar_studios_count = 10;
+    const studio = studios[0];
+    activityOrder = [studio.id];
+
+    await visit(studio.url);
+
+    assert
+      .dom(`${SECTION} [data-link-name='moaclab-studio-${studio.id}']`)
+      .hasClass("active");
+    assert.dom(`${SECTION} .sidebar-section-link.active`).exists({ count: 1 });
   });
 });

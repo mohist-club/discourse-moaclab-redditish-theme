@@ -34,7 +34,7 @@ RSpec.describe "Header search compatibility", system: true do
     expect(search_style["radius"]).to eq("20px")
     expect(search_style["placeholder"]).to eq("Search Moaclab")
     expect(search_style["align"]).to eq("center")
-    expect(search_style["mark"]).to eq("24px")
+    expect(search_style["mark"]).to eq("28px")
     expect(search_style["advanced"]).to eq("none")
 
     page.execute_script(<<~JS)
