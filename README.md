@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.0`
+版本 / Version：`1.17.1`
+
+## 1.17.1
+
+- 客户端按 Wayne 反馈收紧：顶部改成 52px 实底单条栏（之前是悬浮胶囊，滚动时盖在内容上），标签在左，通知、刷新和头像在右，头像不再带用户名；侧栏宽 240，字标 92px，「发帖」34px 高；侧栏通到窗口顶部；管理员的性能计时（mini profiler）移到右下角。/ Client, tightened after feedback: a solid 52px top bar instead of floating capsules, avatar-only account, 240px sidebar with a smaller wordmark and Create button, sidebar to the window top, admin mini profiler at the bottom right.
 
 ## 1.17.0
 
