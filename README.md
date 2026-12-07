@@ -26,6 +26,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - 顶栏搜索框按 Reddit 改版：浅灰实心胶囊、无描边，左侧圆形站点小图标（没有小图标时显示 13px 首字母），占位「搜索 Moaclab」居中；点开后白底加描边、文字左对齐，高级搜索按钮只在展开时出现。设置 `header_search_brand_mark`。
 - Header search redesigned after Reddit: a solid grey borderless pill with the round small site logo (a 13px initial when none is set) and a centered "Search Moaclab" placeholder; white with a ring when open, advanced search only shown while open. Setting `header_search_brand_mark`.
 
+## 1.12.2
+
+- 侧边栏「工作室」与「更多」对换：顺序为主导航、管理员自建分区（如「更多」）、工作室。
+- Studios now follows the admin-made sidebar sections (e.g. 更多): main links, custom sections, then Studios.
+
 ## 1.12.1
 
 - 去掉「最新 / 热门 / 排行榜」标签栏下边线与第一张卡片之间的 20px 空白。
