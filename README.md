@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.2`
+版本 / Version：`1.17.3`
+
+## 1.17.3
+
+- 客户端：顶部栏改成玻璃（透出系统玻璃材质，内容滚到下面时模糊透出），内容区的横幅和信息流从栏下方开始、不被压住；侧栏选中行、标签、「新建话题」的选中和悬停改成中性半透明灰，在玻璃上不再发蓝；「发帖」改名「新建话题」，形状和侧栏行一致。/ Client: glass top bar over the system material, content starts below it; neutral see-through selection for rows, tabs and New topic; "发帖" renamed "新建话题".
 
 ## 1.17.2
 
