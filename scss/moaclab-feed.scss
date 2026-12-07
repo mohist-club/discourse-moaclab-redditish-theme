@@ -21,9 +21,14 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
     min-height: 44px;
   }
 
+  // The first card starts right under the tab underline.
   .list-controls {
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 0;
+
+    .navigation-container {
+      margin-bottom: 0;
+    }
   }
 
   .topic-list {

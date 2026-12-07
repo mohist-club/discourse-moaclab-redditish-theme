@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.12.0`
+版本 / Version：`1.12.1`
+
+## 1.12.1
+
+- 去掉「最新 / 热门 / 排行榜」标签栏下边线与第一张卡片之间的 20px 空白。
+- Removed the 20px gap between the Latest / Hot / Top tab underline and the first feed card.
 
 ## 1.12.0
 
