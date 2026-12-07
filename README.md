@@ -23,7 +23,7 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 
 ## 1.17.1
 
-- 客户端：侧栏真正通到窗口顶部（之前被顶部 56px 留白往下推，搜索和收起按钮没和红绿灯同一行）；管理员的性能计时（mini profiler）移到右下角，不再压住账户胶囊。/ Client: the sidebar now reaches the window top (the 56px bar room pushed it down); the admin mini profiler moves to the bottom right.
+- 客户端按 Wayne 反馈收紧：顶部改成 52px 实底单条栏（之前是悬浮胶囊，滚动时盖在内容上），标签在左，通知、刷新和头像在右，头像不再带用户名；侧栏宽 240，字标 92px，「发帖」34px 高；侧栏通到窗口顶部；管理员的性能计时（mini profiler）移到右下角。/ Client, tightened after feedback: a solid 52px top bar instead of floating capsules, avatar-only account, 240px sidebar with a smaller wordmark and Create button, sidebar to the window top, admin mini profiler at the bottom right.
 
 ## 1.17.0
 
