@@ -319,7 +319,7 @@ body:not(.admin-interface) .hamburger-panel:has(.sidebar-hamburger-dropdown) {
   }
 }
 
-// Studios section: category logos as round prefixes and a follow star.
+// Studios section: category logos as round prefixes.
 body:not(.admin-interface)
   :is(.sidebar-wrapper, .sidebar-hamburger-dropdown)
   .sidebar-section-wrapper[data-section-name="moaclab-studios"] {
@@ -328,7 +328,7 @@ body:not(.admin-interface)
   }
 
   // Every row in this section shares a 32px leading column so that names,
-  // the "all studios" entry and the show-more toggle line up.
+  // and the "all studios" entry line up.
   .sidebar-section-link {
     padding-block: 4px !important;
 
@@ -361,69 +361,6 @@ body:not(.admin-interface)
         font-size: 13px;
         font-weight: 700;
       }
-    }
-  }
-
-  .moaclab-studio-star {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    margin: 0 -6px 0 auto;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--moaclab-muted);
-    cursor: pointer;
-
-    .d-icon {
-      width: 20px;
-      height: 20px;
-      color: currentcolor;
-    }
-
-    &:hover,
-    &:focus-visible {
-      background: var(--moaclab-pill-hover);
-      color: var(--moaclab-ink);
-    }
-
-    &:has(.d-icon-star) {
-      color: var(--moaclab-ink);
-    }
-
-    &:disabled {
-      cursor: progress;
-      opacity: 0.6;
-    }
-  }
-
-  .sidebar-section-link.moaclab-studios-more {
-    padding-left: 58px !important;
-    color: var(--moaclab-muted);
-    font-weight: 500;
-
-    &:hover {
-      color: var(--moaclab-ink);
-    }
-  }
-
-  .moaclab-studios-toggle {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
     }
   }
 }
@@ -471,4 +408,41 @@ body:not(.admin-interface) .d-header .moaclab-header-create {
       display: none;
     }
   }
+}
+
+// Section order and stable layout in the left sidebar.
+body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
+  .sidebar-sections {
+    // Reserve the scrollbar track so collapsing a section never shifts rows.
+    display: flex;
+    flex-direction: column;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    overscroll-behavior-y: contain;
+  }
+
+  // Let custom sections join the flex list so Studios can follow the main nav.
+  .sidebar-custom-sections {
+    display: contents;
+  }
+
+  .sidebar-sections > *,
+  .sidebar-custom-sections > * {
+    order: 2;
+  }
+
+  .sidebar-custom-sections > [data-section-name="community"] {
+    order: 0;
+  }
+
+  .sidebar-section-wrapper[data-section-name="moaclab-studios"] {
+    order: 1;
+  }
+}
+
+html.moaclab-hide-sidebar-categories
+  body:not(.admin-interface)
+  :is(.sidebar-wrapper, .sidebar-hamburger-dropdown)
+  .sidebar-section-wrapper[data-section-name="categories"] {
+  display: none;
 }

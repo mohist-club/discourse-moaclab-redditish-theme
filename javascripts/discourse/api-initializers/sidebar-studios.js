@@ -1,19 +1,17 @@
 import { tracked } from "@glimmer/tracking";
-import { get } from "@ember/object";
 import { apiInitializer } from "discourse/lib/api";
+import { ajax } from "discourse/lib/ajax";
 import getURL from "discourse/lib/get-url";
-import { NotificationLevels } from "discourse/lib/notification-levels";
 import { i18n } from "discourse-i18n";
-import StudioStar from "../components/studio-star";
-import StudiosToggle from "../components/studios-toggle";
 
-function isFollowed(category) {
-  return (
-    Number(get(category, "notification_level")) >= NotificationLevels.WATCHING
-  );
-}
+// Pages of the parent's latest list to read when ranking studios by activity.
+const ACTIVITY_PAGES = 3;
 
 export default apiInitializer((api) => {
+  if (!settings.sidebar_show_categories_section) {
+    document.documentElement.classList.add("moaclab-hide-sidebar-categories");
+  }
+
   if (!settings.sidebar_studios_enabled) {
     return;
   }
@@ -25,10 +23,9 @@ export default apiInitializer((api) => {
   api.addSidebarSection(
     (BaseCustomSidebarSection, BaseCustomSidebarSectionLink) => {
       class StudioLink extends BaseCustomSidebarSectionLink {
-        constructor(category, section) {
+        constructor(category) {
           super(...arguments);
           this.category = category;
-          this.section = section;
         }
 
         get name() {
@@ -64,18 +61,6 @@ export default apiInitializer((api) => {
 
         get prefixCSSClass() {
           return "moaclab-studio-logo";
-        }
-
-        get suffixComponent() {
-          return this.section.canFollow ? StudioStar : null;
-        }
-
-        get suffixArgs() {
-          return {
-            category: this.category,
-            isFollowed,
-            onChange: () => this.section.refresh(),
-          };
         }
       }
 
@@ -114,57 +99,10 @@ export default apiInitializer((api) => {
         }
       }
 
-      class ToggleLink extends BaseCustomSidebarSectionLink {
-        constructor(section, parent) {
-          super(...arguments);
-          this.section = section;
-          this.parent = parent;
-        }
-
-        get name() {
-          return "moaclab-studios-more";
-        }
-
-        get classNames() {
-          return "moaclab-studios-more";
-        }
-
-        get href() {
-          return getURL(`${this.parent.url}/subcategories`);
-        }
-
-        get label() {
-          return this.section.expanded
-            ? i18n(themePrefix("studios_show_less"))
-            : i18n(themePrefix("studios_show_all"), {
-                count: this.section.studios.length,
-              });
-        }
-
-        get title() {
-          return this.label;
-        }
-
-        get text() {
-          return "";
-        }
-
-        get contentComponent() {
-          return StudiosToggle;
-        }
-
-        get contentComponentArgs() {
-          return {
-            label: this.label,
-            expanded: this.section.expanded,
-            onToggle: () => this.section.toggleExpanded(),
-          };
-        }
-      }
-
       return class StudiosSection extends BaseCustomSidebarSection {
-        @tracked expanded = false;
-        @tracked version = 0;
+        // Studio ids ordered by their most recently bumped topic.
+        @tracked recentIds = null;
+        loading = false;
 
         get parent() {
           return site.categories?.find(
@@ -172,32 +110,59 @@ export default apiInitializer((api) => {
           );
         }
 
-        get canFollow() {
-          return !!api.getCurrentUser();
+        get children() {
+          return (site.categories || []).filter(
+            (category) => category.parent_category_id === parentId()
+          );
+        }
+
+        loadActivity() {
+          if (this.loading || this.recentIds || !this.parent) {
+            return;
+          }
+          this.loading = true;
+          const url = `${this.parent.url}/l/latest.json`;
+          const childIds = new Set(this.children.map((c) => c.id));
+
+          // Deferred so the tracked update never lands inside a render.
+          Promise.resolve().then(async () => {
+            const ids = [];
+            try {
+              for (let page = 0; page < ACTIVITY_PAGES; page++) {
+                const result = await ajax(url, { data: { page } });
+                const topics = result?.topic_list?.topics || [];
+                topics.forEach(({ category_id }) => {
+                  if (childIds.has(category_id) && !ids.includes(category_id)) {
+                    ids.push(category_id);
+                  }
+                });
+                if (
+                  ids.length >= limit() ||
+                  !result?.topic_list?.more_topics_url
+                ) {
+                  break;
+                }
+              }
+            } catch {
+              // Fall back to the category order below.
+            }
+            this.recentIds = ids;
+          });
         }
 
         get studios() {
-          // Read `version` so a star toggle re-sorts the list.
-          this.version;
-          const studios = (site.categories || []).filter(
-            (category) => category.parent_category_id === parentId()
-          );
-          return studios
+          this.loadActivity();
+          const recent = this.recentIds || [];
+          const rank = (category) => {
+            const index = recent.indexOf(category.id);
+            return index === -1 ? recent.length : index;
+          };
+          return this.children
             .map((category, index) => ({ category, index }))
             .sort(
-              (a, b) =>
-                Number(isFollowed(b.category)) -
-                  Number(isFollowed(a.category)) || a.index - b.index
+              (a, b) => rank(a.category) - rank(b.category) || a.index - b.index
             )
             .map(({ category }) => category);
-        }
-
-        refresh() {
-          this.version++;
-        }
-
-        toggleExpanded() {
-          this.expanded = !this.expanded;
         }
 
         get name() {
@@ -213,7 +178,7 @@ export default apiInitializer((api) => {
         }
 
         get displaySection() {
-          return !!this.parent && this.studios.length > 0;
+          return !!this.parent && this.children.length > 0;
         }
 
         get links() {
@@ -221,17 +186,12 @@ export default apiInitializer((api) => {
           if (!parent) {
             return [];
           }
-          const studios = this.studios;
-          const max = limit();
-          const shown = this.expanded ? studios : studios.slice(0, max);
-          const links = [
+          return [
             new AllStudiosLink(parent),
-            ...shown.map((category) => new StudioLink(category, this)),
+            ...this.studios
+              .slice(0, limit())
+              .map((category) => new StudioLink(category)),
           ];
-          if (studios.length > max) {
-            links.push(new ToggleLink(this, parent));
-          }
-          return links;
         }
       };
     }

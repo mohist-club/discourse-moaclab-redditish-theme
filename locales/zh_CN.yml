@@ -51,7 +51,3 @@ zh_CN:
   studios_title: "工作室"
   header_create_topic: "发帖"
   studios_all: "全部工作室"
-  studios_show_all: "显示全部 %{count} 个"
-  studios_show_less: "收起"
-  studios_follow: "关注 %{name}"
-  studios_unfollow: "取消关注 %{name}"

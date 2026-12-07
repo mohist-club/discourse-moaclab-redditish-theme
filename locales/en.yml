@@ -52,7 +52,3 @@ en:
   studios_title: "Studios"
   header_create_topic: "Create"
   studios_all: "All studios"
-  studios_show_all: "Show all %{count}"
-  studios_show_less: "Show less"
-  studios_follow: "Follow %{name}"
-  studios_unfollow: "Unfollow %{name}"
