@@ -43,7 +43,8 @@ RSpec.describe "Creating a topic from the custom post bar", system: true do
           })()
         JS
         expect(layout["navLeft"]).to be_within(1).of(layout["cardLeft"])
-        expect(layout["pillLeft"]).to be_within(1).of(layout["cardLeft"])
+        # Text tabs line up with the card content, inside its 16px padding.
+        expect(layout["pillLeft"]).to be_within(1).of(layout["cardLeft"] + 16)
         if width > 767
           expect(layout["barLeft"]).to be_within(1).of(layout["cardLeft"])
           expect(layout["barWidth"]).to be_within(1).of(layout["cardWidth"])
