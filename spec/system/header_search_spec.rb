@@ -96,15 +96,17 @@ RSpec.describe "Header search compatibility", system: true do
     logo = page.evaluate_script(<<~JS)
       (() => {
         const img = document.querySelector('.d-header img#site-logo');
-        const link = getComputedStyle(img.closest('a'));
+        const link = getComputedStyle(img.closest('a'), '::before');
         return { opacity: getComputedStyle(img).opacity, height: getComputedStyle(img).height,
-                 color: link.backgroundColor, mask: link.maskImage };
+                 color: link.backgroundColor, mask: link.maskImage,
+                 dot: getComputedStyle(img.closest('a'), '::after').backgroundColor };
       })()
     JS
     expect(logo["opacity"]).to eq("0")
-    expect(logo["height"]).to eq("22px")
+    expect(logo["height"]).to eq("25px")
     expect(logo["color"]).to eq("rgb(242, 95, 95)")
     expect(logo["mask"]).to start_with("url(")
+    expect(logo["dot"]).to eq("rgb(37, 167, 163)")
   end
 
   it "separates the fixed header with a line instead of a shadow" do
