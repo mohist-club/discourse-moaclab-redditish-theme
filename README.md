@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.10.0`
+版本 / Version：`1.10.1`
+
+## 1.10.1
+
+- 信息流按设计稿改为平铺：卡片去掉灰色圆角底，改为白底加 1px 分隔线；图片加细边框；「最新 / 热门 / 排行榜」改为下划线文字标签。
+- The feed now matches the design: flat items separated by a 1px rule instead of grey rounded cards, a thin border on images, and underlined Latest / Hot / Top tabs.
 
 ## 1.10.0
 

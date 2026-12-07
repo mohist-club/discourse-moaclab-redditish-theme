@@ -19,14 +19,6 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
     gap: 4px;
     justify-content: flex-start;
     min-height: 44px;
-
-    > li > a,
-    > li > button {
-      font-size: 14px;
-      line-height: 20px;
-      padding: 8px 12px;
-      border-radius: 20px;
-    }
   }
 
   .list-controls {
@@ -39,7 +31,7 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
 
     tbody {
       width: 100%;
-      gap: 12px;
+      gap: 0;
     }
 
     .topic-list-item {
@@ -94,10 +86,11 @@ body:not(.admin-interface) .topic-list:has(.moaclab-feed-item) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 16px 16px 20px;
   border: 0;
-  border-radius: 16px;
-  background: var(--moaclab-surface);
+  border-bottom: 1px solid var(--moaclab-pill);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
   letter-spacing: 0;
   min-width: 0;
@@ -105,12 +98,13 @@ body:not(.admin-interface) .topic-list:has(.moaclab-feed-item) {
   @media (hover: hover) {
     &:hover {
       border: 0;
-      background: var(--moaclab-pill);
+      border-bottom: 1px solid var(--moaclab-pill);
+      background: var(--moaclab-surface);
     }
   }
 
   &:focus-within {
-    background: var(--moaclab-pill);
+    background: var(--moaclab-surface);
   }
 
   .custom-topic-layout_meta {
@@ -326,6 +320,9 @@ body:not(.admin-interface) .topic-list:has(.moaclab-feed-item) {
     max-height: 560px;
     min-width: 0;
     margin: 0;
+    box-sizing: border-box;
+    margin-top: 4px;
+    border: 1px solid var(--moaclab-pill);
     border-radius: 16px;
     overflow: hidden;
     background: var(--moaclab-surface);

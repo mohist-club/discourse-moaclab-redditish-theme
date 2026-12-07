@@ -67,11 +67,17 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
     grid-row: 1;
   }
 
+  // Underlined text tabs (Latest / Hot / Top), as in the feed design; the
+  // native navigation items and period chooser stay.
   #navigation-bar {
-    padding: 0;
-    align-items: center;
+    gap: 28px;
+    padding: 0 16px;
+    align-items: stretch;
     border: 0;
-    box-shadow: none;
+    border-radius: 0;
+
+    // The rule is a shadow, not a border, so the bar itself stays unframed.
+    box-shadow: inset 0 -1px 0 var(--moaclab-pill);
 
     > li {
       margin: 0;
@@ -80,27 +86,35 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
 
     > li > a,
     > li > button {
-      color: var(--moaclab-muted);
-      background: transparent;
+      height: 100%;
+      margin: 0;
+      padding: 12px 0 9px;
       border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--moaclab-muted);
       box-shadow: none;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 20px;
       text-decoration: none;
 
       &.active,
       &[aria-current="page"] {
-        background: var(--moaclab-pill);
+        border-bottom-color: var(--moaclab-ink);
+        background: transparent;
         color: var(--moaclab-ink);
+        font-weight: 600;
       }
 
       &:hover {
-        background: var(--moaclab-surface);
+        background: transparent;
         color: var(--moaclab-ink);
       }
 
       &.active:hover {
-        background: var(--moaclab-pill-hover);
+        background: transparent;
       }
 
       &::after {
@@ -203,10 +217,6 @@ body[class*="navigation-"]:not([class*="archetype-"]) {
       grid-template-columns: minmax(0, 1fr);
       gap: 0 !important;
       padding: 8px 0 0;
-    }
-
-    #navigation-bar {
-      padding-left: 0;
     }
 
     #main-outlet-wrapper > .moaclab-home-gb {
