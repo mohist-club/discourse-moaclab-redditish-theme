@@ -19,7 +19,14 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.9.10`
+版本 / Version：`1.9.11`
+
+## 1.9.11
+
+- 信息流卡片图片按屏幕宽度加载缩略图（620px 与 1340px 两档），不再直接加载原图，减少流量、加快加载。
+- Feed card images now load width-appropriate thumbnails (620px and 1340px) via `srcset` instead of the full original upload.
+- 首页 GB 横幅改用帖子图片的 1.5x、2x 优化图，桌面端不再拉伸 690px 小图，画面更清晰。
+- The homepage GB banner now uses the 1.5x and 2x optimized copies of the post image, so it is no longer a stretched 690px image on desktop.
 
 ## 1.9.10
 

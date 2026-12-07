@@ -38,6 +38,44 @@ export default class Item extends Component {
     return `--moaclab-image-ratio: ${Math.min(2, Math.max(1, safeRatio))}`;
   }
 
+  // Thumbnails come from core: the original first, then the sizes requested
+  // by `topic_thumbnail_sizes` in about.json once they have been generated.
+  get thumbnailCandidates() {
+    const thumbnails = this.args.outletArgs.topic.thumbnails || [];
+    const seen = new Set();
+    return thumbnails
+      .filter((thumbnail) => thumbnail?.url && Number(thumbnail.width) > 0)
+      .sort((a, b) => Number(a.width) - Number(b.width))
+      .filter((thumbnail) => {
+        const width = Number(thumbnail.width);
+        if (seen.has(width)) {
+          return false;
+        }
+        seen.add(width);
+        return true;
+      });
+  }
+
+  get imageSrcset() {
+    const candidates = this.thumbnailCandidates;
+    if (candidates.length < 2) {
+      return null;
+    }
+    return candidates
+      .map((thumbnail) => `${thumbnail.url} ${Number(thumbnail.width)}w`)
+      .join(", ");
+  }
+
+  get imageSrc() {
+    const candidates = this.thumbnailCandidates;
+    const fallback = this.args.outletArgs.topic.thumbnails?.[0];
+    return (
+      candidates.find((thumbnail) => Number(thumbnail.width) >= 620)?.url ||
+      candidates.at(-1)?.url ||
+      fallback?.url
+    );
+  }
+
   get newDotText() {
     return this.currentUser?.trust_level > 0
       ? ""
@@ -219,7 +257,9 @@ export default class Item extends Component {
             decoding="async"
             height={{get @outletArgs "topic.thumbnails.0.height"}}
             width={{get @outletArgs "topic.thumbnails.0.width"}}
-            src={{get @outletArgs "topic.thumbnails.0.url"}}
+            src={{this.imageSrc}}
+            srcset={{this.imageSrcset}}
+            sizes="(max-width: 767px) 100vw, 700px"
           />
         </div>
       {{/if}}

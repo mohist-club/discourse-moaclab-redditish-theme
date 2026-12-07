@@ -30,10 +30,10 @@
     "sidebar-heart": "assets/sidebar/heart.svg"
   },
   "name": "Moaclab Redditish",
-  "theme_version": "1.9.10",
+  "theme_version": "1.9.11",
   "modifiers": {
     "serialize_topic_excerpts": true,
-    "topic_thumbnail_sizes": [[620, 500]]
+    "topic_thumbnail_sizes": [[620, 500], [1340, 1120]]
   },
   "color_schemes": {},
   "components": [
