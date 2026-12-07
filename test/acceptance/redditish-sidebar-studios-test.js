@@ -31,7 +31,10 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
         },
       });
     server.get("/c/:slug/:id/l/latest.json", latest);
-    server.get("/c/:parent/:slug/:id/l/latest.json", latest);
+    // A studio's own page needs a complete topic list payload.
+    server.get("/c/:parent/:slug/:id/l/latest.json", () =>
+      helper.response(cloneJSON(discoveryFixture["/latest.json"]))
+    );
   });
 
   needs.hooks.beforeEach(function () {
