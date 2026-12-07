@@ -1,4 +1,4 @@
-import { click, visit } from "@ember/test-helpers";
+import { visit } from "@ember/test-helpers";
 import { test } from "qunit";
 import { cloneJSON } from "discourse/lib/object";
 import discoveryFixture from "discourse/tests/fixtures/discovery-fixtures";
@@ -6,6 +6,8 @@ import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
 const SECTION = ".sidebar-section-wrapper[data-section-name='moaclab-studios']";
 const STUDIO = `${SECTION} .sidebar-section-link[data-link-name^='moaclab-studio-']`;
+
+let activityOrder = [];
 
 acceptance("Redditish Theme | sidebar studios", function (needs) {
   needs.user();
@@ -17,8 +19,17 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
     server.get("/read.json", () =>
       helper.response(cloneJSON(discoveryFixture["/latest.json"]))
     );
-    server.post("/category/:id/notifications", () =>
-      helper.response({ success: "OK" })
+    server.get("/c/:slug/:id/l/latest.json", () =>
+      helper.response({
+        users: [],
+        topic_list: {
+          topics: activityOrder.map((categoryId, index) => ({
+            id: 9000 + index,
+            title: `Topic ${index}`,
+            category_id: categoryId,
+          })),
+        },
+      })
     );
   });
 
@@ -32,6 +43,7 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
   needs.hooks.afterEach(function () {
     settings.sidebar_studios_category_id = this.saved.id;
     settings.sidebar_studios_count = this.saved.count;
+    activityOrder = [];
   });
 
   function useFixtureParent(container) {
@@ -44,53 +56,33 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
     );
   }
 
-  test("lists the subcategories with a follow star", async function (assert) {
+  test("lists studios by recent activity without stars or show all", async function (assert) {
     const studios = useFixtureParent(this.container);
     settings.sidebar_studios_count = 10;
+    const last = studios.at(-1);
+    activityOrder = [last.id];
 
     await visit("/latest");
 
     assert.dom(SECTION).exists();
     assert.dom(`${SECTION} [data-link-name='moaclab-studios-all']`).exists();
     assert.dom(STUDIO).exists({ count: Math.min(studios.length, 10) });
-    assert.dom(`${SECTION} .moaclab-studio-star`).exists();
-  });
-
-  test("starring follows the studio and moves it to the top", async function (assert) {
-    const studios = useFixtureParent(this.container);
-    studios.forEach((category) => category.set("notification_level", 1));
-    const last = studios.at(-1);
-
-    await visit("/latest");
-    await click(
-      `${SECTION} [data-list-item-name='moaclab-studio-${last.id}'] .moaclab-studio-star, ${SECTION} [data-link-name='moaclab-studio-${last.id}'] .moaclab-studio-star`
-    );
-
-    assert.strictEqual(last.notification_level, 3, "uses Watching");
-    const first = document.querySelector(STUDIO);
     assert.strictEqual(
-      first.dataset.linkName,
+      document.querySelector(STUDIO).dataset.linkName,
       `moaclab-studio-${last.id}`,
-      "followed studio is listed first"
+      "the most recently active studio is first"
     );
-    assert
-      .dom(".moaclab-studio-star", first.closest("li"))
-      .hasClass("is-followed");
+    assert.dom(`${SECTION} .moaclab-studio-star`).doesNotExist();
+    assert.dom(`${SECTION} .moaclab-studios-more`).doesNotExist();
   });
 
-  test("show all expands the list", async function (assert) {
-    const studios = useFixtureParent(this.container);
+  test("shows only the configured number of studios", async function (assert) {
+    useFixtureParent(this.container);
     settings.sidebar_studios_count = 1;
 
     await visit("/latest");
 
-    if (studios.length < 2) {
-      assert.dom(`${SECTION} .moaclab-studios-toggle`).doesNotExist();
-      return;
-    }
-
     assert.dom(STUDIO).exists({ count: 1 });
-    await click(`${SECTION} .moaclab-studios-toggle`);
-    assert.dom(STUDIO).exists({ count: studios.length });
+    assert.dom(`${SECTION} .moaclab-studios-more`).doesNotExist();
   });
 });

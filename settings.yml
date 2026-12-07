@@ -85,6 +85,12 @@ header_create_topic_button:
     en: "Show a Create button on the right side of the header. Guests are asked to log in."
     zh_CN: "在顶部菜单栏右侧显示「发帖」按钮，未登录用户点击后弹出登录。"
 
+sidebar_show_categories_section:
+  default: false
+  description:
+    en: "Show the native Categories section in the left sidebar. Off hides it; the Studios section stays."
+    zh_CN: "在左侧边栏显示原生「类别」分区。关闭时隐藏，「工作室」分区不受影响。"
+
 sidebar_studios_enabled:
   default: true
   description:
@@ -103,8 +109,8 @@ sidebar_studios_count:
   min: 1
   max: 50
   description:
-    en: "Number of studios shown before \"Show all\". Followed studios are listed first."
-    zh_CN: "「显示全部」之前显示的工作室数量，已关注的工作室排在最前。"
+    en: "Number of studios shown, most recently active first."
+    zh_CN: "显示的工作室数量，按最近更新排序。"
 
 svg_icons:
   default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large|plus"

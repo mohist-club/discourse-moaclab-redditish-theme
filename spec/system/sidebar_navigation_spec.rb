@@ -7,6 +7,9 @@ RSpec.describe "Sidebar navigation appearance", system: true do
 
   before do
     SiteSetting.default_navigation_menu_categories = category.id.to_s
+    # These examples exercise the native Categories section, hidden by default.
+    theme.update_setting(:sidebar_show_categories_section, true)
+    theme.save!
     page.current_window.resize_to(1440, 1000)
   end
 
@@ -14,6 +17,32 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     page.evaluate_script(
       "document.querySelector(#{selector.to_json}).getBoundingClientRect().toJSON()",
     )
+  end
+
+  it "hides Categories by default and lists Studios right after the main links" do
+    parent = Fabricate(:category, name: "Studio parent")
+    studio = Fabricate(:category, name: "Alpha Studio", parent_category: parent)
+    theme.update_setting(:sidebar_show_categories_section, false)
+    theme.update_setting(:sidebar_studios_category_id, parent.id)
+    theme.save!
+    visit("/latest")
+
+    studios = ".sidebar-wrapper [data-section-name='moaclab-studios']"
+    expect(page).to have_css("#{studios} [data-link-name='moaclab-studio-#{studio.id}']")
+    expect(page).to have_no_css("#{studios} .moaclab-studio-star")
+    expect(page).to have_no_css(".sidebar-wrapper [data-section-name='categories']", visible: true)
+
+    layout = page.evaluate_script(<<~JS)
+      (() => {
+        const sections = [...document.querySelectorAll('.sidebar-wrapper .sidebar-section-wrapper')]
+          .filter(section => section.getClientRects().length)
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+        return { order: sections.map(section => section.dataset.sectionName),
+                 gutter: getComputedStyle(document.querySelector('.sidebar-wrapper .sidebar-sections')).scrollbarGutter };
+      })()
+    JS
+    expect(layout["order"].first(2)).to eq(%w[community moaclab-studios])
+    expect(layout["gutter"]).to eq("stable")
   end
 
   it "draws category emoji as line icons and hides header extras" do

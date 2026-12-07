@@ -19,7 +19,16 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.11.1`
+版本 / Version：`1.12.0`
+
+## 1.12.0
+
+- 「工作室」分区移到侧边栏最上面（紧跟首页等主导航），按最近更新显示 10 个；去掉「显示全部」和星标收藏。
+- 原生「类别」分区默认隐藏（设置 `sidebar_show_categories_section`）。
+- 侧边栏预留滚动条位置，收起 / 展开分区时内容不再左右跳动；侧边栏和内容区各自滚动。
+- Studios moves to the top of the sidebar, right after the main links, showing the 10 most recently active studios; Show all and the follow star are removed.
+- The native Categories section is hidden by default (setting `sidebar_show_categories_section`).
+- The sidebar reserves its scrollbar track so collapsing sections no longer shifts rows; sidebar and content scroll independently.
 
 ## 1.11.1
 
