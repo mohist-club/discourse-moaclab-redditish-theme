@@ -64,8 +64,10 @@ html.moaclab-desktop:has(> body.rd-app) {
       display: none;
     }
 
-    #main-outlet-wrapper {
-      padding-top: $rd-app-bar;
+    // the bar's room goes on the content column only: padding on the
+    // wrapper would also push the sticky sidebar down 56px
+    #main-outlet {
+      margin-top: $rd-app-bar;
     }
   }
 
@@ -83,9 +85,11 @@ html.moaclab-desktop:has(> body.rd-app) {
   }
 
   // ---- the sidebar: full height ----
-  body.rd-app:not(.admin-interface) .sidebar-wrapper {
+  body.rd-app:not(.admin-interface) .sidebar-wrapper,
+  body.rd-app[class].has-sidebar-page:not(.admin-interface) .sidebar-wrapper {
     top: 0;
     height: 100dvh;
+    margin-top: 0;
     border-right: 1px solid var(--moaclab-line);
     background: var(--moaclab-surface);
   }
@@ -717,4 +721,11 @@ body.rd-auth-embed {
       display: none;
     }
   }
+}
+
+// Discourse's mini profiler (admins only) sits top right, under the
+// account capsule: move it to the bottom right in the client
+body.rd-app .profiler-results {
+  top: auto !important;
+  bottom: 0 !important;
 }

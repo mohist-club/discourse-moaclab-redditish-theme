@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.0`
+版本 / Version：`1.17.1`
+
+## 1.17.1
+
+- 客户端：侧栏真正通到窗口顶部（之前被顶部 56px 留白往下推，搜索和收起按钮没和红绿灯同一行）；管理员的性能计时（mini profiler）移到右下角，不再压住账户胶囊。/ Client: the sidebar now reaches the window top (the 56px bar room pushed it down); the admin mini profiler moves to the bottom right.
 
 ## 1.17.0
 
