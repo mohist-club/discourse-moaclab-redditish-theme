@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.14.1`
+版本 / Version：`1.15.0`
+
+## 1.15.0
+
+- 顶栏文字字标换成新设计的「几何句点」版（正圆字碗、平切笔端、末尾轴体青 #25A7A3 句点），字标高 25px（升部顶到基线）。
+- Header wordmark redrawn as the "geometric full stop" design (circular bowls, flat-cut terminals, a closing dot in switch teal #25A7A3), 25px from ascender to baseline.
 
 ## 1.14.1
 

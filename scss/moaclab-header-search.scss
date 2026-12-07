@@ -227,15 +227,34 @@ html.moaclab-wordmark
   .d-header
   .title
   a:has(> img#site-logo:is(.logo-big, .logo-mobile)) {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  background: var(--moaclab-wordmark-color, #f25f5f);
-  mask: url($moaclab-wordmark) left center / contain no-repeat;
+
+  // Letters and the closing dot are two layers (a mask on the link itself
+  // would clip the dot), so the dot keeps the switch-teal accent.
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    background: var(--moaclab-wordmark-color, #f25f5f);
+    mask: url($moaclab-wordmark) left center / contain no-repeat;
+  }
+
+  &::after {
+    background: var(--moaclab-wordmark-accent, #25a7a3);
+    mask: url($moaclab-wordmark-dot) left center / contain no-repeat;
+  }
 
   img#site-logo {
-    width: 142px;
+    width: 128px;
     max-width: none;
-    height: 22px;
+    height: 25px;
     max-height: none;
     opacity: 0;
   }

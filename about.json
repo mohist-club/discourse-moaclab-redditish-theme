@@ -29,10 +29,11 @@
     "sidebar-folder-open": "assets/sidebar/folder-open.svg",
     "sidebar-heart": "assets/sidebar/heart.svg",
     "sidebar-shield": "assets/sidebar/shield.svg",
-    "moaclab-wordmark": "assets/moaclab-wordmark.svg"
+    "moaclab-wordmark": "assets/moaclab-wordmark.svg",
+    "moaclab-wordmark-dot": "assets/moaclab-wordmark-dot.svg"
   },
   "name": "Moaclab Redditish",
-  "theme_version": "1.14.1",
+  "theme_version": "1.15.0",
   "modifiers": {
     "serialize_topic_excerpts": true,
     "topic_thumbnail_sizes": [[620, 500], [1340, 1120]]
