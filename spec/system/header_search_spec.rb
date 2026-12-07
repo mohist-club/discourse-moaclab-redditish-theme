@@ -21,11 +21,19 @@ RSpec.describe "Header search compatibility", system: true do
       (() => {
         const input = document.querySelector('#header-search-input');
         const style = getComputedStyle(input.closest('.search-input-wrapper'));
-        return { background: style.backgroundColor, border: style.borderTopWidth };
+        const mark = getComputedStyle(document.querySelector('.d-header .search-icon'), '::before');
+        return { background: style.backgroundColor, border: style.borderTopWidth,
+                 radius: style.borderTopLeftRadius, placeholder: input.placeholder,
+                 align: getComputedStyle(input).textAlign, mark: mark.width };
       })()
     JS
-    expect(search_style["background"]).to eq("rgba(0, 0, 0, 0)")
-    expect(search_style["border"]).to eq("1px")
+    # Solid pill with the brand mark and a centered placeholder.
+    expect(search_style["background"]).not_to eq("rgba(0, 0, 0, 0)")
+    expect(search_style["border"]).to eq("0px")
+    expect(search_style["radius"]).to eq("20px")
+    expect(search_style["placeholder"]).to eq("Search Moaclab")
+    expect(search_style["align"]).to eq("center")
+    expect(search_style["mark"]).to eq("24px")
 
     page.execute_script(<<~JS)
       const wrapper = document.querySelector('.d-header .contents > .floating-search-input-wrapper');
