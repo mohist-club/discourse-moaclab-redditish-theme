@@ -79,6 +79,12 @@ feed_card_bookmark_button:
     en: "Show a bookmark button in the feed card action row."
     zh_CN: "在信息流卡片底部按钮行显示收藏按钮。"
 
+header_create_topic_button:
+  default: true
+  description:
+    en: "Show a Create button on the right side of the header. Guests are asked to log in."
+    zh_CN: "在顶部菜单栏右侧显示「发帖」按钮，未登录用户点击后弹出登录。"
+
 sidebar_studios_enabled:
   default: true
   description:
@@ -101,6 +107,6 @@ sidebar_studios_count:
     zh_CN: "「显示全部」之前显示的工作室数量，已关注的工作室排在最前。"
 
 svg_icons:
-  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large"
+  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large|plus"
   type: list
   list_type: compact

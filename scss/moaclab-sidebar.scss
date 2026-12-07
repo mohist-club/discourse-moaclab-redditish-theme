@@ -262,18 +262,27 @@ body:not(.admin-interface)
     position: relative;
   }
 
+  // Every row in this section shares a 32px leading column so that names,
+  // the "all studios" entry and the show-more toggle line up.
+  .sidebar-section-link {
+    padding-block: 4px !important;
+
+    .sidebar-section-link-prefix {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      margin-right: 10px;
+    }
+  }
+
   .moaclab-studio-link {
     min-height: 40px;
 
     .sidebar-section-link-prefix.moaclab-studio-logo {
-      width: 28px;
-      height: 28px;
-      margin-right: 10px;
-
       img,
       .prefix-text {
-        width: 28px;
-        height: 28px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         object-fit: cover;
         background: var(--moaclab-pill);
@@ -302,18 +311,23 @@ body:not(.admin-interface)
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--moaclab-sidebar-ink);
+    color: var(--moaclab-muted);
     cursor: pointer;
 
     .d-icon {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       color: currentcolor;
     }
 
     &:hover,
     &:focus-visible {
-      background: var(--moaclab-pill);
+      background: var(--moaclab-pill-hover);
+      color: var(--moaclab-ink);
+    }
+
+    &:has(.d-icon-star) {
+      color: var(--moaclab-ink);
     }
 
     &:disabled {
@@ -323,8 +337,13 @@ body:not(.admin-interface)
   }
 
   .sidebar-section-link.moaclab-studios-more {
-    color: var(--tertiary);
-    font-weight: 600;
+    padding-left: 58px !important;
+    color: var(--moaclab-muted);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--moaclab-ink);
+    }
   }
 
   .moaclab-studios-toggle {
@@ -340,6 +359,51 @@ body:not(.admin-interface)
       content: "";
       position: absolute;
       inset: 0;
+    }
+  }
+}
+
+// Header "Create" button, placed before search on the right side.
+body:not(.admin-interface) .d-header .moaclab-header-create {
+  display: flex;
+  align-items: center;
+
+  .moaclab-header-create__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px 0 10px;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--moaclab-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    .d-icon {
+      width: 20px;
+      height: 20px;
+      color: inherit;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--moaclab-pill);
+      color: var(--moaclab-ink);
+    }
+  }
+
+  @media (width <= 767px) {
+    .moaclab-header-create__button {
+      justify-content: center;
+      width: 40px;
+      padding: 0;
+    }
+
+    .moaclab-header-create__label {
+      display: none;
     }
   }
 }
