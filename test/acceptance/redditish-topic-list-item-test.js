@@ -25,6 +25,10 @@ acceptance("Redditish Theme | custom topic list item", function (needs) {
       return helper.response(response);
     });
 
+    server.post("/bookmarks.json", () =>
+      helper.response({ success: "OK", id: 1 })
+    );
+
     // the recent topics sidebar fetches this on top routes
     server.get("/read.json", () =>
       helper.response(cloneJSON(discoveryFixture["/latest.json"]))
@@ -40,8 +44,40 @@ acceptance("Redditish Theme | custom topic list item", function (needs) {
 
     // pins the poster payload the outlet hands us
     assert
-      .dom(".topic-list-item .custom-topic-layout_meta-posted a")
+      .dom(".topic-list-item .moaclab-feed-community__author")
       .hasText("reyman64");
+    assert
+      .dom(".topic-list-item .moaclab-feed-community__name")
+      .exists("leads with the topic's category");
+    assert.dom(".topic-list-item .moaclab-feed-more").exists();
+  });
+
+  test("falls back to the author header when the setting is off", async function (assert) {
+    const saved = settings.feed_card_community_header;
+    settings.feed_card_community_header = false;
+
+    try {
+      await visit("/latest");
+
+      assert.dom(".topic-list-item .moaclab-feed-community").doesNotExist();
+      assert
+        .dom(".topic-list-item .custom-topic-layout_meta-posted a")
+        .hasText("reyman64");
+    } finally {
+      settings.feed_card_community_header = saved;
+    }
+  });
+
+  test("bookmark toggles without navigating", async function (assert) {
+    await visit("/latest");
+
+    await click(".topic-list-item .bookmark-toggle");
+
+    assert.strictEqual(currentURL(), "/latest");
+    assert
+      .dom(".topic-list-item .bookmark-toggle")
+      .hasClass("is-bookmarked")
+      .hasAttribute("aria-pressed", "true");
   });
 
   test("opens the topic when the row is clicked", async function (assert) {

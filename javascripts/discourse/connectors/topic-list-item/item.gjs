@@ -2,9 +2,12 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { get } from "@ember/helper";
 import { on } from "@ember/modifier";
-import { action } from "@ember/object";
+import { action, get as emberGet } from "@ember/object";
+import { getOwner } from "@ember/owner";
 import { service } from "@ember/service";
+import { htmlSafe } from "@ember/template";
 import ShareTopicModal from "discourse/components/modal/share-topic";
+import DMenu from "discourse/float-kit/components/d-menu";
 import PluginOutlet from "discourse/components/plugin-outlet";
 import TopicExcerpt from "discourse/components/topic-list/topic-excerpt";
 import TopicLink from "discourse/components/topic-list/topic-link";
@@ -18,8 +21,13 @@ import discourseTags from "discourse/helpers/discourse-tags";
 import formatDate from "discourse/helpers/format-date";
 import lazyHash from "discourse/helpers/lazy-hash";
 import topicFeaturedLink from "discourse/helpers/topic-featured-link";
+import { ajax } from "discourse/lib/ajax";
+import { popupAjaxError } from "discourse/lib/ajax-error";
 import { deferAnonymousAction } from "discourse/lib/anonymous-action";
+import getURL from "discourse/lib/get-url";
 import { wantsNewWindow } from "discourse/lib/intercept-click";
+import { NotificationLevels } from "discourse/lib/notification-levels";
+import { clipboardCopy } from "discourse/lib/utilities";
 import { i18n } from "discourse-i18n";
 
 export default class Item extends Component {
@@ -30,6 +38,126 @@ export default class Item extends Component {
   @tracked likeCount;
   @tracked likePost;
   @tracked isTogglingLike = false;
+  @tracked bookmarked;
+  @tracked isTogglingBookmark = false;
+  @tracked isFollowing = false;
+  @tracked linkCopied = false;
+
+  get topic() {
+    return this.args.outletArgs.topic;
+  }
+
+  get category() {
+    return this.topic.category;
+  }
+
+  // Show the category (studio) first, like a community feed, except where the
+  // category is already the page context or the setting is turned off.
+  get showCommunityHeader() {
+    return (
+      settings.feed_card_community_header &&
+      this.category &&
+      !this.args.outletArgs.hideCategory &&
+      !this.topic.isPinnedUncategorized
+    );
+  }
+
+  get categoryLogo() {
+    const url = this.category?.uploaded_logo?.url;
+    return url ? getURL(url) : null;
+  }
+
+  get categoryInitial() {
+    return Array.from(this.category?.name?.trim() || "?")[0];
+  }
+
+  get categoryFallbackStyle() {
+    const color = this.category?.color;
+    return htmlSafe(
+      /^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(color || "")
+        ? `background-color: #${color}`
+        : ""
+    );
+  }
+
+  get author() {
+    return emberGet(this.args.outletArgs, "topic.posters.0.user");
+  }
+
+  get canFollowCategory() {
+    if (!this.currentUser || !this.category || this.isFollowing) {
+      return false;
+    }
+    return (
+      Number(emberGet(this.category, "notification_level")) <
+      NotificationLevels.WATCHING
+    );
+  }
+
+  get isBookmarked() {
+    return this.bookmarked ?? !!this.topic.bookmarked;
+  }
+
+  showLogin() {
+    getOwner(this).lookup("route:application").send("showLogin");
+  }
+
+  @action
+  async followCategory(event) {
+    event.stopPropagation();
+    event.preventDefault();
+    if (!this.currentUser) {
+      return this.showLogin();
+    }
+    try {
+      await this.category.setNotification(NotificationLevels.WATCHING);
+      this.isFollowing = true;
+    } catch (error) {
+      popupAjaxError(error);
+    }
+  }
+
+  @action
+  async toggleBookmark(event) {
+    event.stopPropagation();
+    if (!this.currentUser) {
+      return this.showLogin();
+    }
+    if (this.isTogglingBookmark) {
+      return;
+    }
+    this.isTogglingBookmark = true;
+    const wasBookmarked = this.isBookmarked;
+    try {
+      if (wasBookmarked) {
+        await ajax(`/t/${this.topic.id}/remove_bookmarks`, { type: "PUT" });
+      } else {
+        await ajax("/bookmarks.json", {
+          type: "POST",
+          data: { bookmarkable_id: this.topic.id, bookmarkable_type: "Topic" },
+        });
+      }
+      this.bookmarked = !wasBookmarked;
+      this.topic.set?.("bookmarked", !wasBookmarked);
+    } catch (error) {
+      popupAjaxError(error);
+    } finally {
+      this.isTogglingBookmark = false;
+    }
+  }
+
+  @action
+  async copyLink() {
+    await clipboardCopy(
+      new URL(getURL(this.topic.url), window.location.origin).href
+    );
+    this.linkCopied = true;
+  }
+
+  @action
+  resetMenu() {
+    this.linkCopied = false;
+  }
 
   get imageRatioStyle() {
     const thumbnail = this.args.outletArgs.topic.thumbnails?.[0];
@@ -177,38 +305,125 @@ export default class Item extends Component {
       {{on "click" this.openTopic}}
       class="custom-topic-layout moaclab-feed-item"
     >
-      <div class="custom-topic-layout_meta">
-        <span class="custom-topic-layout_meta-posted">
+      {{#if this.showCommunityHeader}}
+        <div class="custom-topic-layout_meta moaclab-feed-community">
           <a
-            class="moaclab-feed-author"
-            data-user-card={{get @outletArgs "topic.posters.0.user.username"}}
-            href="/u/{{get @outletArgs 'topic.posters.0.user.username'}}"
+            class="moaclab-feed-community__link"
+            href={{this.category.url}}
+            data-category-id={{this.category.id}}
           >
-            {{avatar
-              (get @outletArgs "topic.posters.0.user")
-              imageSize="small"
-            }}
-            <span>{{get @outletArgs "topic.posters.0.user.username"}}</span>
+            {{#if this.categoryLogo}}
+              <img
+                class="moaclab-feed-community__logo"
+                src={{this.categoryLogo}}
+                alt=""
+                loading="lazy"
+                width="32"
+                height="32"
+              />
+            {{else}}
+              <span
+                class="moaclab-feed-community__logo moaclab-feed-community__logo--fallback"
+                style={{this.categoryFallbackStyle}}
+                aria-hidden="true"
+              >{{this.categoryInitial}}</span>
+            {{/if}}
+            <span
+              class="moaclab-feed-community__name"
+            >{{this.category.name}}</span>
           </a>
-          <span class="bullet-separator" aria-hidden="true">&bull;</span>
-          {{formatDate
-            @outletArgs.topic.createdAt
-            format="medium"
-            noTitle="true"
-            leaveAgo="true"
-          }}
-        </span>
+          <span class="moaclab-feed-community__sub">
+            {{#if this.author}}
+              <span class="bullet-separator" aria-hidden="true">&bull;</span>
+              <a
+                class="moaclab-feed-community__author"
+                data-user-card={{this.author.username}}
+                href="/u/{{this.author.username}}"
+              >{{this.author.username}}</a>
+            {{/if}}
+            <span class="bullet-separator" aria-hidden="true">&bull;</span>
+            {{formatDate
+              @outletArgs.topic.createdAt
+              format="medium"
+              noTitle="true"
+              leaveAgo="true"
+            }}
+          </span>
+          {{#if this.canFollowCategory}}
+            <span class="bullet-separator" aria-hidden="true">&bull;</span>
+            <button
+              type="button"
+              class="moaclab-feed-community__follow"
+              {{on "click" this.followCategory}}
+            >{{i18n (themePrefix "feed_follow")}}</button>
+          {{/if}}
+          <span class="moaclab-feed-community__spacer"></span>
+          <DMenu
+            class="btn-flat moaclab-feed-more"
+            @icon="ellipsis"
+            @title={{i18n "more"}}
+            @identifier="moaclab-feed-more-menu"
+            @onClose={{this.resetMenu}}
+          >
+            <:content>
+              <div class="moaclab-feed-menu">
+                <button type="button" {{on "click" this.copyLink}}>
+                  {{icon (if this.linkCopied "check" "link")}}
+                  {{if
+                    this.linkCopied
+                    (i18n (themePrefix "feed_link_copied"))
+                    (i18n (themePrefix "feed_copy_link"))
+                  }}
+                </button>
+                <a href={{this.category.url}}>
+                  {{icon "far-folder-open"}}
+                  {{i18n (themePrefix "feed_view_category")}}
+                </a>
+                {{#if this.author}}
+                  <a href="/u/{{this.author.username}}">
+                    {{icon "user"}}
+                    {{i18n (themePrefix "feed_view_author")}}
+                  </a>
+                {{/if}}
+              </div>
+            </:content>
+          </DMenu>
+        </div>
+      {{else}}
+        <div class="custom-topic-layout_meta">
+          <span class="custom-topic-layout_meta-posted">
+            <a
+              class="moaclab-feed-author"
+              data-user-card={{get @outletArgs "topic.posters.0.user.username"}}
+              href="/u/{{get @outletArgs 'topic.posters.0.user.username'}}"
+            >
+              {{avatar
+                (get @outletArgs "topic.posters.0.user")
+                imageSize="small"
+              }}
+              <span>{{get @outletArgs "topic.posters.0.user.username"}}</span>
+            </a>
+            <span class="bullet-separator" aria-hidden="true">&bull;</span>
+            {{formatDate
+              @outletArgs.topic.createdAt
+              format="medium"
+              noTitle="true"
+              leaveAgo="true"
+            }}
+          </span>
 
-        {{#unless @outletArgs.hideCategory}}
-          {{#unless @outletArgs.topic.isPinnedUncategorized}}
-            <PluginOutlet
-              @name="topic-list-before-category"
-              @outletArgs={{lazyHash topic=@outletArgs.topic}}
-            />
-            {{categoryLink @outletArgs.topic.category}}
+          {{#unless @outletArgs.hideCategory}}
+            {{#unless @outletArgs.topic.isPinnedUncategorized}}
+              <PluginOutlet
+                @name="topic-list-before-category"
+                @outletArgs={{lazyHash topic=@outletArgs.topic}}
+              />
+              {{categoryLink @outletArgs.topic.category}}
+            {{/unless}}
           {{/unless}}
-        {{/unless}}
-      </div>
+        </div>
+
+      {{/if}}
 
       <h2 class="link-top-line">
         <TopicStatus @topic={{@outletArgs.topic}} />
@@ -301,6 +516,24 @@ export default class Item extends Component {
           {{@outletArgs.topic.replyCount}}
           <span class="sr-only">{{i18n "replies"}}</span>
         </a>
+
+        {{#if settings.feed_card_bookmark_button}}
+          <button
+            type="button"
+            class="bookmark-toggle {{if this.isBookmarked 'is-bookmarked'}}"
+            title={{i18n
+              (if
+                this.isBookmarked "bookmarked.edit_bookmark" "bookmarked.title"
+              )
+            }}
+            aria-pressed={{if this.isBookmarked "true" "false"}}
+            disabled={{this.isTogglingBookmark}}
+            {{on "click" this.toggleBookmark}}
+          >
+            {{icon (if this.isBookmarked "bookmark" "far-bookmark")}}
+            <span class="sr-only">{{i18n "bookmarked.title"}}</span>
+          </button>
+        {{/if}}
 
         <button type="button" {{on "click" this.share}} class="share-toggle">
           <span class="moaclab-share-icon" aria-hidden="true"></span>
