@@ -36,6 +36,38 @@ function configuredItems() {
   });
 }
 
+// Cooked images list their larger optimized copies as `url 1.5x, url 2x`.
+// Those descriptors are relative to the 690px post width, so convert them to
+// widths; the banner is much wider than a post and needs the larger copies.
+function imageSources(image) {
+  const src = safeUrl(image?.getAttribute("src"), true);
+  if (!src) {
+    return {};
+  }
+  const baseWidth = Number(image.getAttribute("width"));
+  const srcset = image.getAttribute("srcset");
+  if (!(baseWidth > 0) || !srcset) {
+    return { image: src };
+  }
+  const candidates = new Map([[baseWidth, src]]);
+  srcset.split(",").forEach((entry) => {
+    const [url, descriptor = "1x"] = entry.trim().split(/\s+/);
+    const density = Number.parseFloat(descriptor);
+    const safe = safeUrl(url, true);
+    if (safe && descriptor.endsWith("x") && density > 0) {
+      candidates.set(Math.round(baseWidth * density), safe);
+    }
+  });
+  if (candidates.size < 2) {
+    return { image: src };
+  }
+  const sorted = [...candidates].sort(([a], [b]) => a - b);
+  return {
+    image: sorted.at(-1)[1],
+    imageSrcset: sorted.map(([width, url]) => `${url} ${width}w`).join(", "),
+  };
+}
+
 async function fetchTopicImage(item, signal) {
   try {
     const response = await fetch(`/t/${item.topicId}.json`, {
@@ -59,7 +91,7 @@ async function fetchTopicImage(item, signal) {
     const image = document.querySelector(
       "img:not(.emoji):not(.avatar):not(.thumbnail-avatar)"
     );
-    return { ...item, image: safeUrl(image?.getAttribute("src"), true) };
+    return { ...item, ...imageSources(image) };
   } catch {
     return item;
   }
@@ -168,7 +200,14 @@ export default class HomepageGroupBuy extends Component {
               tabindex={{item.tabIndex}}
               aria-hidden={{if item.active "false" "true"}}
             >
-              {{#if item.image}}<img src={{item.image}} alt="" />{{/if}}
+              {{#if item.image}}
+                <img
+                  src={{item.image}}
+                  srcset={{item.imageSrcset}}
+                  sizes="(max-width: 767px) 100vw, 1100px"
+                  alt=""
+                />
+              {{/if}}
               <span class="moaclab-home-gb__content">
                 <span class="moaclab-home-gb__label">社区作品 · GB</span>
                 <strong>{{item.title}}</strong>
