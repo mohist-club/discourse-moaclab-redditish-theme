@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.11.0`
+版本 / Version：`1.11.1`
+
+## 1.11.1
+
+- 信息流卡片行距收紧调匀：上下内边距 12px，头部、标题、图片、按钮之间统一 8px；标题行高 24px，按钮高度 36px。
+- Tighter, even feed card spacing: 12px top and bottom padding, a uniform 8px between header, title, image and actions; 24px title line height and 36px action pills.
 
 ## 1.11.0
 
