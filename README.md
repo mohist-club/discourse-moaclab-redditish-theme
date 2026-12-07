@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.12.1`
+版本 / Version：`1.12.2`
+
+## 1.12.2
+
+- 侧边栏「工作室」与「更多」对换：顺序为主导航、管理员自建分区（如「更多」）、工作室。
+- Studios now follows the admin-made sidebar sections (e.g. 更多): main links, custom sections, then Studios.
 
 ## 1.12.1
 
