@@ -180,6 +180,47 @@ body:not(.admin-interface) .d-header {
   }
 }
 
+// Keyboard shortcut hint on the right of the closed search pill
+// (setting header_search_shortcut). Hidden once focused or typed into.
+html.moaclab-search-shortcut
+  body:not(.admin-interface, .mobile-view)
+  .d-header
+  .floating-search-input
+  .search-input {
+  position: relative;
+
+  &::after {
+    content: var(--moaclab-search-shortcut);
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    box-sizing: border-box;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid var(--moaclab-sidebar-divider);
+    border-radius: 6px;
+    background: var(--moaclab-canvas);
+    color: var(--moaclab-muted);
+    font: 500 12px / 20px var(--font-family);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  &:focus-within::after,
+  &:has(input:not(:placeholder-shown))::after {
+    display: none;
+  }
+
+  @media (width <= 767px) {
+    &::after {
+      display: none;
+    }
+  }
+}
+
 // Round brand mark in place of the magnifier (setting header_search_brand_mark).
 html.moaclab-search-mark
   body:not(.admin-interface)
