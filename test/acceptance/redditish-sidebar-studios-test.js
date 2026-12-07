@@ -1,5 +1,7 @@
 import { click, visit } from "@ember/test-helpers";
 import { test } from "qunit";
+import { cloneJSON } from "discourse/lib/object";
+import discoveryFixture from "discourse/tests/fixtures/discovery-fixtures";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
 const SECTION = ".sidebar-section-wrapper[data-section-name='moaclab-studios']";
@@ -9,6 +11,12 @@ acceptance("Redditish Theme | sidebar studios", function (needs) {
   needs.user();
 
   needs.pretender((server, helper) => {
+    server.get("/leaderboard/1.json", () =>
+      helper.response({ leaderboard: { id: 1 }, users: [] })
+    );
+    server.get("/read.json", () =>
+      helper.response(cloneJSON(discoveryFixture["/latest.json"]))
+    );
     server.post("/category/:id/notifications", () =>
       helper.response({ success: "OK" })
     );

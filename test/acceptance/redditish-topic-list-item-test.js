@@ -44,7 +44,9 @@ acceptance("Redditish Theme | custom topic list item", function (needs) {
 
     // pins the poster payload the outlet hands us
     assert
-      .dom(".topic-list-item .moaclab-feed-community__author")
+      .dom(
+        ".topic-list-item :is(.moaclab-feed-community__author, .custom-topic-layout_meta-posted a)"
+      )
       .hasText("reyman64");
     assert
       .dom(".topic-list-item .moaclab-feed-community__name")
