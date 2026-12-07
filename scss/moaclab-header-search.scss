@@ -23,21 +23,25 @@ body:not(.admin-interface) .d-header {
       max-width: none;
     }
 
+    // Solid light pill without a border; white with a ring once opened.
     .search-input-wrapper {
       box-sizing: border-box;
       min-height: 40px;
-      border: 1px solid var(--moaclab-sidebar-divider);
-      border-radius: 24px;
-      background: transparent;
+      border: 0;
+      border-radius: 20px;
+      background: var(--moaclab-pill);
       box-shadow: none;
+      cursor: text;
 
       &:hover {
-        border-color: var(--moaclab-muted);
+        background: var(--moaclab-pill-hover);
       }
 
       &:focus-within {
-        background: transparent;
-        box-shadow: 0 0 0 2px var(--moaclab-muted);
+        background: var(--moaclab-canvas);
+        box-shadow:
+          0 0 0 1px var(--moaclab-sidebar-divider),
+          0 8px 24px rgb(0 0 0 / 12%);
       }
     }
 
@@ -84,6 +88,13 @@ body:not(.admin-interface) .d-header {
           color: var(--moaclab-muted);
           opacity: 1;
         }
+
+        // Centered while idle (balanced against the 36px mark on the left),
+        // left-aligned once focused or filled.
+        &:placeholder-shown:not(:focus) {
+          padding-inline-end: 36px;
+          text-align: center;
+        }
       }
 
       .searching {
@@ -106,6 +117,11 @@ body:not(.admin-interface) .d-header {
         width: 18px;
         height: 18px;
       }
+    }
+
+    // The advanced-search slider only appears while the search is open.
+    .search-menu:not(:focus-within) .show-advanced-search {
+      display: none;
     }
 
     .searching .btn {
@@ -158,4 +174,43 @@ body:not(.admin-interface) .d-header {
       padding-inline: 16px;
     }
   }
+}
+
+// Round brand mark in place of the magnifier (setting header_search_brand_mark).
+html.moaclab-search-mark
+  body:not(.admin-interface)
+  .d-header
+  .floating-search-input
+  .search-icon {
+  .d-icon {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--moaclab-canvas) var(--moaclab-search-mark) center / 16px
+      no-repeat;
+  }
+
+  &:hover {
+    background: transparent;
+  }
+}
+
+// No small logo uploaded: a text initial sized to sit with the 14px placeholder.
+html.moaclab-search-mark-text
+  body:not(.admin-interface)
+  .d-header
+  .floating-search-input
+  .search-icon::before {
+  content: var(--moaclab-search-initial);
+  display: grid;
+  place-items: center;
+  background: var(--moaclab-ink);
+  color: var(--moaclab-canvas);
+  font: 700 13px / 1 var(--font-family);
 }

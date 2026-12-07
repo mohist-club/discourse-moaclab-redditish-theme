@@ -31,7 +31,7 @@
     "sidebar-shield": "assets/sidebar/shield.svg"
   },
   "name": "Moaclab Redditish",
-  "theme_version": "1.12.2",
+  "theme_version": "1.13.0",
   "modifiers": {
     "serialize_topic_excerpts": true,
     "topic_thumbnail_sizes": [[620, 500], [1340, 1120]]

@@ -79,6 +79,12 @@ feed_card_bookmark_button:
     en: "Show a bookmark button in the feed card action row."
     zh_CN: "在信息流卡片底部按钮行显示收藏按钮。"
 
+header_search_brand_mark:
+  default: true
+  description:
+    en: "Header search as a solid grey pill with the small site logo on the left and a centered placeholder."
+    zh_CN: "顶栏搜索框改为浅灰实心胶囊：左侧显示站点小图标，占位文字居中。"
+
 header_create_topic_button:
   default: true
   description:
