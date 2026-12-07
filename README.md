@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.14.0`
+版本 / Version：`1.14.1`
+
+## 1.14.1
+
+- 搜索框里的站点图标放大到 28px 圆底、22px 图标；侧栏工作室列表里正在看的工作室（和「全部工作室」）有选中底色，与主导航一致。
+- Larger site mark in the search box (28px circle, 22px logo); the studio being viewed (and "All studios") now gets the same selected fill as the main navigation.
 
 ## 1.14.0
 

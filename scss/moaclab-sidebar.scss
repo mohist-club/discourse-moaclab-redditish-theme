@@ -362,6 +362,11 @@ body:not(.admin-interface)
         font-weight: 700;
       }
     }
+
+    // Keep the placeholder circle visible on the selected row's fill.
+    &.active .moaclab-studio-logo :is(img, .prefix-text) {
+      background: var(--moaclab-pill-hover);
+    }
   }
 }
 
