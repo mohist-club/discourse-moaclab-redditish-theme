@@ -140,3 +140,9 @@ svg_icons:
   default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large|plus"
   type: list
   list_type: compact
+
+desktop_app_mode:
+  default: true
+  description:
+    en: "Inside the Moaclab desktop client (macOS / Windows) only: no header; the sidebar runs the full window height over the client's glass (macOS 26 Liquid Glass, frosted glass on older macOS, Mica on Windows 11) with search, hide, the wordmark and Create at its top; tabs, notifications, reload and the account float over the content (topics open in new tabs; window buttons on Windows); log-in and sign-up open in a dialog. Browsers are never affected. Off: the client shows the site as a browser does."
+    zh_CN: "仅在 Moaclab 桌面客户端（macOS / Windows）里生效：不显示顶栏；侧栏从窗口顶部通到底，铺在客户端的玻璃材质上（macOS 26 液态玻璃，旧版 macOS 毛玻璃，Windows 11 Mica），顶部有搜索、收起、字标和发帖；标签、通知、刷新和账户以胶囊悬浮在内容区上方（帖子在新标签打开；Windows 上还有窗口按钮）；登录和注册以弹窗打开。浏览器访问不受影响。关闭则客户端里和浏览器显示一样。"

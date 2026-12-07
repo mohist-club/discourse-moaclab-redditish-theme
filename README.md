@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.16.0`
+版本 / Version：`1.17.0`
+
+## 1.17.0
+
+- 桌面客户端模式（设置 `desktop_app_mode`，只在 Moaclab 客户端里生效）：不显示顶栏，侧栏从窗口顶部通到底，顶部有搜索（⌘K）、收起、字标和「发帖」；标签、通知、刷新和账户以胶囊悬浮在内容区上方；登录和注册以弹窗打开。客户端 0.2.0 起窗口铺了系统玻璃材质（macOS 26 液态玻璃、旧版 macOS 毛玻璃、Windows 11 Mica），侧栏透明透出玻璃，内容区保持不透明。标签、更新、通知等逻辑移植自 Instagram 主题（283）。浏览器访问不受影响。
+- Desktop client mode (setting `desktop_app_mode`, only inside the Moaclab client): no header; the sidebar runs the full window height with Search (⌘K), Hide, the wordmark and Create at its top; tabs, notifications, reload and the account float as capsules over the content; log-in and sign-up open in a dialog. From client 0.2.0 the window sits on a system material (Liquid Glass on macOS 26, frosted glass on older macOS, Mica on Windows 11): the sidebar is transparent over it and the content stays opaque. Tab, update and notification logic is ported from the Instagram theme (283). Browsers are unaffected.
 
 ## 1.16.0
 
