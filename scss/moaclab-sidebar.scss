@@ -421,14 +421,18 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
     overscroll-behavior-y: contain;
   }
 
-  // Let custom sections join the flex list so Studios can follow the main nav.
+  // Let custom sections join the flex list: main nav, then admin-made
+  // sections (e.g. 更多), then Studios, then the native sections.
   .sidebar-custom-sections {
     display: contents;
   }
 
-  .sidebar-sections > *,
+  .sidebar-sections > * {
+    order: 3;
+  }
+
   .sidebar-custom-sections > * {
-    order: 2;
+    order: 1;
   }
 
   .sidebar-custom-sections > [data-section-name="community"] {
@@ -436,7 +440,7 @@ body:not(.admin-interface) :is(.sidebar-wrapper, .sidebar-hamburger-dropdown) {
   }
 
   .sidebar-section-wrapper[data-section-name="moaclab-studios"] {
-    order: 1;
+    order: 2;
   }
 }
 

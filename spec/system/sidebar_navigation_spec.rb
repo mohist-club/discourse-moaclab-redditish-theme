@@ -19,9 +19,13 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     )
   end
 
-  it "hides Categories by default and lists Studios right after the main links" do
+  it "hides Categories by default and lists Studios after the custom sections" do
     parent = Fabricate(:category, name: "Studio parent")
     studio = Fabricate(:category, name: "Alpha Studio", parent_category: parent)
+    admin = Fabricate(:admin)
+    more = SidebarSection.create!(title: "More", public: true, user: admin)
+    url = SidebarUrl.create!(name: "Typing", value: "/typing", icon: "link")
+    SidebarSectionLink.create!(user: admin, sidebar_section: more, linkable: url)
     theme.update_setting(:sidebar_show_categories_section, false)
     theme.update_setting(:sidebar_studios_category_id, parent.id)
     theme.save!
@@ -35,13 +39,13 @@ RSpec.describe "Sidebar navigation appearance", system: true do
     layout = page.evaluate_script(<<~JS)
       (() => {
         const sections = [...document.querySelectorAll('.sidebar-wrapper .sidebar-section-wrapper')]
-          .filter(section => section.getClientRects().length)
+          .filter(section => section.getClientRects().length && section.querySelector('.sidebar-section-link'))
           .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
         return { order: sections.map(section => section.dataset.sectionName),
                  gutter: getComputedStyle(document.querySelector('.sidebar-wrapper .sidebar-sections')).scrollbarGutter };
       })()
     JS
-    expect(layout["order"].first(2)).to eq(%w[community moaclab-studios])
+    expect(layout["order"].first(3)).to eq(%w[community More moaclab-studios])
     expect(layout["gutter"]).to eq("stable")
   end
 
