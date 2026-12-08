@@ -1,9 +1,11 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { concat, fn } from "@ember/helper";
+import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
+import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
+import { i18n } from "discourse-i18n";
 
 function safeUrl(value, image) {
   if (typeof value !== "string" || !value.trim()) {
@@ -23,6 +25,11 @@ function safeUrl(value, image) {
   }
 }
 
+function topicIdFromUrl(topic) {
+  const path = topic && new URL(topic).pathname;
+  return path?.match(/\/t\/(?:[^/]+\/)?(\d+)(?:\/\d+)?\/?$/)?.[1];
+}
+
 function configuredItems() {
   const rawItems = Array.isArray(settings.homepage_gb_works)
     ? settings.homepage_gb_works
@@ -30,10 +37,74 @@ function configuredItems() {
   return rawItems.flatMap((item) => {
     const title = typeof item?.title === "string" ? item.title.trim() : "";
     const topic = safeUrl(item?.topic_url, false);
-    const path = topic && new URL(topic).pathname;
-    const match = path?.match(/\/t\/(?:[^/]+\/)?(\d+)(?:\/\d+)?\/?$/);
-    return title && match ? [{ title, topic, topicId: match[1] }] : [];
+    const topicId = topicIdFromUrl(topic);
+    return title && topicId ? [{ title, topic, topicId, manual: true }] : [];
   });
+}
+
+// "【GB】moaclab 360GT" -> { prefix: "GB", title: "moaclab 360GT" }
+export function splitTitlePrefix(rawTitle) {
+  const title = typeof rawTitle === "string" ? rawTitle.trim() : "";
+  const match = title.match(/^[【[]\s*([^】\]]{1,12}?)\s*[】\]]\s*(.+)$/u);
+  return match
+    ? { prefix: match[1], title: match[2].trim() }
+    : { prefix: null, title };
+}
+
+function heroTag() {
+  return typeof settings.homepage_hero_tag === "string"
+    ? settings.homepage_hero_tag.trim()
+    : "";
+}
+
+function heroCount() {
+  const count = Number(settings.homepage_hero_count);
+  return Number.isInteger(count) && count > 0 ? count : 5;
+}
+
+async function fetchTaggedItems(signal) {
+  const tag = heroTag();
+  if (!tag) {
+    return [];
+  }
+  const order =
+    settings.homepage_hero_order === "activity" ? "" : "?order=created";
+  try {
+    const response = await fetch(
+      `/tag/${encodeURIComponent(tag)}/l/latest.json${order}`,
+      { credentials: "same-origin", signal }
+    );
+    if (!response.ok) {
+      return [];
+    }
+    const data = await response.json();
+    const topics = data.topic_list?.topics || [];
+    return topics.flatMap((topic) => {
+      if (
+        !topic?.id ||
+        topic.visible === false ||
+        (settings.homepage_hero_skip_closed && (topic.closed || topic.archived))
+      ) {
+        return [];
+      }
+      const { prefix, title } = splitTitlePrefix(topic.title);
+      return title
+        ? [
+            {
+              title,
+              prefix,
+              topic: `/t/${topic.slug || "topic"}/${topic.id}`,
+              topicId: String(topic.id),
+              categoryId: topic.category_id,
+              views: topic.views,
+              image: safeUrl(topic.image_url, true) || undefined,
+            },
+          ]
+        : [];
+    });
+  } catch {
+    return [];
+  }
 }
 
 // Cooked images list their larger optimized copies as `url 1.5x, url 2x`.
@@ -82,7 +153,12 @@ async function fetchTopicImage(item, signal) {
       (post) => post.post_number === 1
     );
     if (!firstPost?.cooked) {
-      return item;
+      return {
+        ...item,
+        prefix: item.prefix ?? splitTitlePrefix(data.title).prefix,
+        categoryId: item.categoryId ?? data.category_id,
+        views: item.views ?? data.views,
+      };
     }
     const document = new DOMParser().parseFromString(
       firstPost.cooked,
@@ -91,33 +167,42 @@ async function fetchTopicImage(item, signal) {
     const image = document.querySelector(
       "img:not(.emoji):not(.avatar):not(.thumbnail-avatar)"
     );
-    return { ...item, ...imageSources(image) };
+    const meta = {
+      prefix: item.prefix ?? splitTitlePrefix(data.title).prefix,
+      categoryId: item.categoryId ?? data.category_id,
+      views: item.views ?? data.views,
+    };
+    const sources = imageSources(image);
+    return { ...item, ...meta, ...(sources.image ? sources : {}) };
   } catch {
     return item;
   }
 }
 
+const BADGES = { GB: "gb", IC: "ic" };
+
 export default class HomepageGroupBuy extends Component {
+  @service site;
+
   @tracked index = 0;
-  @tracked items = configuredItems();
+  @tracked items = configuredItems().slice(0, heroCount());
   hovering = false;
   focused = false;
 
   constructor() {
     super(...arguments);
     this.abortController = new AbortController();
-    this.loadImages();
-    if (this.items.length > 1) {
-      this.timer = window.setInterval(() => {
-        if (
-          !this.hovering &&
-          !this.focused &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          this.index = (this.index + 1) % this.items.length;
-        }
-      }, 6000);
-    }
+    this.load();
+    this.timer = window.setInterval(() => {
+      if (
+        this.items.length > 1 &&
+        !this.hovering &&
+        !this.focused &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        this.index = (this.index + 1) % this.items.length;
+      }
+    }, 6000);
   }
 
   willDestroy() {
@@ -126,20 +211,68 @@ export default class HomepageGroupBuy extends Component {
     window.clearInterval(this.timer);
   }
 
-  async loadImages() {
+  async load() {
+    const { signal } = this.abortController;
+    const manual = this.items;
+    const tagged = await fetchTaggedItems(signal);
+    if (signal.aborted) {
+      return;
+    }
+    const seen = new Set(manual.map((item) => item.topicId));
+    const merged = [
+      ...manual,
+      ...tagged.filter((item) => !seen.has(item.topicId)),
+    ].slice(0, heroCount());
+    this.items = merged;
+    if (this.index >= merged.length) {
+      this.index = 0;
+    }
+
     const items = await Promise.all(
-      this.items.map((item) =>
-        fetchTopicImage(item, this.abortController.signal)
-      )
+      merged.map((item) => fetchTopicImage(item, signal))
     );
-    if (!this.abortController.signal.aborted) {
+    if (!signal.aborted) {
       this.items = items;
     }
+  }
+
+  badgeFor(item) {
+    if (item.prefix) {
+      const key = BADGES[item.prefix.toUpperCase()];
+      return {
+        text: key
+          ? i18n(themePrefix(`homepage_hero.badge_${key}`))
+          : item.prefix,
+        kind: key || "other",
+      };
+    }
+    const category = this.site.categories?.find(
+      (c) => c.id === item.categoryId
+    );
+    return category ? { text: category.name, kind: "category" } : null;
+  }
+
+  metaFor(item) {
+    const parts = [];
+    if (Number.isFinite(item.views) && item.views > 0) {
+      parts.push(
+        i18n(themePrefix("homepage_hero.views"), { count: item.views })
+      );
+    }
+    const category = this.site.categories?.find(
+      (c) => c.id === item.categoryId
+    );
+    if (category && item.prefix) {
+      parts.push(category.name);
+    }
+    return parts.join(" · ");
   }
 
   get slides() {
     return this.items.map((item, index) => ({
       ...item,
+      badge: this.badgeFor(item),
+      meta: this.metaFor(item),
       index,
       position: index + 1,
       active: index === this.index,
@@ -186,7 +319,7 @@ export default class HomepageGroupBuy extends Component {
     {{#if this.items.length}}
       <section
         class="moaclab-home-gb {{if this.multiple 'moaclab-home-gb--multiple'}}"
-        aria-label="社区 GB 作品"
+        aria-label={{i18n (themePrefix "homepage_hero.label")}}
         {{on "mouseenter" this.pauseHover}}
         {{on "mouseleave" this.resumeHover}}
         {{on "focusin" this.pauseFocus}}
@@ -199,6 +332,7 @@ export default class HomepageGroupBuy extends Component {
               href={{item.topic}}
               tabindex={{item.tabIndex}}
               aria-hidden={{if item.active "false" "true"}}
+              data-topic-id={{item.topicId}}
             >
               {{#if item.image}}
                 <img
@@ -209,20 +343,34 @@ export default class HomepageGroupBuy extends Component {
                 />
               {{/if}}
               <span class="moaclab-home-gb__content">
-                <span class="moaclab-home-gb__label">社区作品 · GB</span>
+                {{#if item.badge}}
+                  <span
+                    class="moaclab-home-gb__badge moaclab-home-gb__badge--{{item.badge.kind}}"
+                  >{{item.badge.text}}</span>
+                {{/if}}
                 <strong>{{item.title}}</strong>
-                <span class="moaclab-home-gb__link">查看作品 →</span>
+                <span class="moaclab-home-gb__link">
+                  {{#if item.meta}}{{item.meta}} · {{/if}}{{i18n
+                    (themePrefix "homepage_hero.view")
+                  }}
+                </span>
               </span>
             </a>
           {{/each}}
         </div>
         {{#if this.multiple}}
-          <div class="moaclab-home-gb__dots" aria-label="选择作品">
+          <div
+            class="moaclab-home-gb__dots"
+            aria-label={{i18n (themePrefix "homepage_hero.choose")}}
+          >
             {{#each this.slides as |item|}}
               <button
                 class="moaclab-home-gb__dot {{if item.active 'is-active'}}"
                 type="button"
-                aria-label={{concat "切换到第 " item.position " 个作品"}}
+                aria-label={{i18n
+                  (themePrefix "homepage_hero.go_to")
+                  position=item.position
+                }}
                 aria-current={{if item.active "true" "false"}}
                 {{on "click" (fn this.select item.index)}}
               ></button>

@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.5`
+版本 / Version：`1.18.0`
+
+## 1.18.0
+
+- 首页横幅改成标签驱动：给话题打「首页推荐」标签就自动进轮播（标签名、张数、排序可在设置里改），话题关闭或存档后自动下架；原「首页 GB 作品」列表保留为手动置顶，排在最前。标题前缀【GB】【IC】变成角标，副行显示浏览数和类别；横幅文案移入 locales。/ Homepage banner is now tag-driven: tag a topic to feature it, closing the topic removes it; the old list stays as pinned slides. Title prefixes become badges, and banner copy is localized.
 
 ## 1.17.5
 
