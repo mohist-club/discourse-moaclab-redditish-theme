@@ -175,6 +175,11 @@ html.moaclab-desktop:has(> body.rd-app) {
 
     // same side insets as the sidebar rows (.sidebar-sections)
     padding: 0 24px 4px 12px;
+    overflow: hidden;
+
+    // and the same scrollbar room, so Create ends where the rows end
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
     user-select: none;
   }
 
@@ -233,8 +238,8 @@ html.moaclab-desktop:has(> body.rd-app) {
     border: 0;
     border-radius: 8px;
     background: transparent;
-    color: var(--moaclab-ink);
-    font: 600 14px / 1 var(--font-family);
+    color: var(--moaclab-sidebar-ink);
+    font: 400 14px / 20px var(--font-family);
     cursor: pointer;
 
     &:hover {

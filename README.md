@@ -25,6 +25,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 
 - 类别页右栏「关于」卡片下方显示社区链接：官网（带域名）、Discord、QQ 群（群号点一下复制，填加群链接则直接打开），整行胶囊样式，新标签打开。数据来自 discourse-moaclab-tools 1.13.0 的类别字段，在类别设置 →「社区链接」里填；没填的不显示，只认 http(s) 网址。图标设置 `svg_icons` 默认值加了 `globe`、`fab-discord`、`fab-qq`、`copy`。/ The category sidebar shows community links (website, Discord, QQ group with copy) from the category fields added in discourse-moaclab-tools 1.13.0.
 
+## 1.18.1
+
+- 网页顶栏右侧「+ 发帖」在桌面宽度下默认带浅灰底色，悬停加深；手机宽度仍是透明圆形图标。/ The web header's "+ Create" has a filled pill by default at desktop width.
+- 客户端「新建话题」和导航行一致：同样的右边界（预留同样的滚动条位置）、常规字重和侧栏文字色。/ Client New topic lines up with and looks like the sidebar rows.
+
 ## 1.18.0
 
 - 首页横幅改成标签驱动：给话题打「首页推荐」标签就自动进轮播（标签名、张数、排序可在设置里改），话题关闭或存档后自动下架；原「首页 GB 作品」列表保留为手动置顶，排在最前。标题前缀【GB】【IC】变成角标，副行显示浏览数和类别；横幅文案移入 locales。/ Homepage banner is now tag-driven: tag a topic to feature it, closing the topic removes it; the old list stays as pinned slides. Title prefixes become badges, and banner copy is localized.
