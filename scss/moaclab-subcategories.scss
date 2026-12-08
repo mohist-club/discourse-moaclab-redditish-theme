@@ -88,6 +88,77 @@ body:not(.admin-interface) .custom-right-sidebar {
     }
   }
 
+  // 类别社区链接（官网 / Discord / QQ 群），Reddit「社区书签」式的整行胶囊
+  .moaclab-category-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--moaclab-line);
+
+    h4 {
+      margin: 0 0 4px;
+      color: var(--moaclab-muted);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+  }
+
+  .moaclab-category-link {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--moaclab-pill);
+    color: var(--moaclab-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--moaclab-pill-hover);
+      color: var(--moaclab-ink);
+    }
+
+    .d-icon {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      color: var(--moaclab-ink);
+    }
+
+    &__label {
+      flex: none;
+    }
+
+    &__detail {
+      overflow: hidden;
+      min-width: 0;
+      color: var(--moaclab-muted);
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .d-icon.moaclab-category-link__copy {
+      margin-left: auto;
+      color: var(--moaclab-muted);
+    }
+  }
+
   .custom-right-sidebar_category-about.-tags-and-subcategories {
     padding: 16px;
     gap: 20px;

@@ -79,3 +79,9 @@ zh_CN:
     home: "回到首页"
     login_title: "登录"
     signup_title: "注册"
+  category_links:
+    title: "社区"
+    website: "官网"
+    qq: "QQ 群"
+    qq_copy: "复制群号"
+    qq_copied: "已复制 QQ 群号"

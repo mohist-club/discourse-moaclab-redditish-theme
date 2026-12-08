@@ -80,3 +80,9 @@ en:
     home: "Home"
     login_title: "Log in"
     signup_title: "Sign up"
+  category_links:
+    title: "Community"
+    website: "Website"
+    qq: "QQ group"
+    qq_copy: "Copy the group number"
+    qq_copied: "QQ group number copied"
