@@ -65,7 +65,10 @@ html.moaclab-desktop:has(> body.rd-app) {
     --rd-app-selected: rgb(0 0 0 / 5.5%);
     --rd-app-selected-shadow: none;
     --rd-app-hover: rgb(0 0 0 / 3.5%);
-    --d-sidebar-width: #{$rd-app-sidebar};
+
+    // !important: body.navigation-* (e.g. /latest) sets 248px with a
+    // stronger selector in moaclab-shell.scss
+    --d-sidebar-width: #{$rd-app-sidebar} !important;
     --rd-app-left: var(--d-sidebar-width);
 
     .d-header-wrap {
@@ -88,7 +91,7 @@ html.moaclab-desktop:has(> body.rd-app) {
   }
 
   body.rd-app.rd-app-sidebar-collapsed {
-    --d-sidebar-width: 0px;
+    --d-sidebar-width: 0px !important;
 
     .sidebar-wrapper {
       display: none;

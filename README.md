@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.4`
+版本 / Version：`1.17.5`
+
+## 1.17.5
+
+- 客户端：侧栏 224px 在 /latest 等列表页也生效（之前被网页主题的 248px 覆盖）。/ Client: the 224px sidebar now also applies on /latest and other list pages.
 
 ## 1.17.4
 
