@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.18.3`
+版本 / Version：`1.18.4`
+
+## 1.18.4
+
+- 客户端：/typing 等工具页也显示顶部栏和当前标签（之前被工具页隐藏 #main-outlet 其他子元素的样式一起藏掉了）。/ Client: the top bar and current tab also show on /typing and other tool pages.
 
 ## 1.18.3
 

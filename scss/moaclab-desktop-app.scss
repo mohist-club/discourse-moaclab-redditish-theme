@@ -827,3 +827,20 @@ body.rd-app .profiler-results {
     }
   }
 }
+
+// Tool pages (/typing from discourse-moaclab-typing, and others like it)
+// hide every #main-outlet child but their own page with an id selector;
+// the client's bar lives there too, so win back with two ids
+@media (width >= 768px) {
+  body.rd-app #main #main-outlet > :is(.rd-app-dragbar, .rd-app-usermenu) {
+    display: block;
+  }
+
+  body.rd-app #main #main-outlet > :is(.rd-app-capsule, .rd-app-actions) {
+    display: flex;
+  }
+
+  body.rd-app--windows #main #main-outlet > .rd-app-wincontrols {
+    display: flex;
+  }
+}
