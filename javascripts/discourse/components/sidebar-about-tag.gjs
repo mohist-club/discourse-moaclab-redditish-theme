@@ -7,8 +7,8 @@ import didUpdate from "@ember/render-modifiers/modifiers/did-update";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
 import DButton from "discourse/components/d-button";
+import TagNotificationsTracking from "discourse/components/tag-notifications-tracking";
 import Composer from "discourse/models/composer";
-import TagNotificationsButton from "discourse/select-kit/components/tag-notifications-button";
 import { or } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 import AddToSidebar from "./add-to-sidebar";
@@ -119,9 +119,9 @@ export default class SidebarAboutTag extends Component {
                       @translatedLabel={{i18n "topic.create"}}
                     />
                   {{/if}}
-                  <TagNotificationsButton
+                  <TagNotificationsTracking
+                    @levelId={{this.tagNotification.notification_level}}
                     @onChange={{this.changeTagNotificationLevel}}
-                    @value={{this.tagNotification.notification_level}}
                   />
                   <AddToSidebar @tag={{this.tag}} @category={{this.category}} />
                 </div>

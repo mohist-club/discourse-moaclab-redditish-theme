@@ -58,10 +58,10 @@ acceptance("Redditish Theme | tag routes", function (needs) {
     assert.dom(".moaclab-tag-hero__actions .add-to-sidebar").exists();
     assert.dom(".custom-right-sidebar_tag-about").doesNotExist();
     const trigger = find(
-      ".moaclab-tag-hero .tag-notifications-button .select-kit-header"
+      ".moaclab-tag-hero .tag-notifications-tracking"
     ).getBoundingClientRect();
     const bell = find(
-      ".moaclab-tag-hero .tag-notifications-button .select-kit-header .d-icon"
+      ".moaclab-tag-hero .tag-notifications-tracking .d-icon"
     ).getBoundingClientRect();
     assert.true(
       Math.abs(bell.x + bell.width / 2 - trigger.x - trigger.width / 2) < 0.5,

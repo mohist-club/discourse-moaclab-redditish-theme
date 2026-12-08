@@ -92,10 +92,11 @@ RSpec.describe "Category hero", system: true do
     visit("/c/#{category.slug}/#{category.id}")
 
     expect(page).to have_css(".moaclab-category-hero__actions .moaclab-category-create")
-    old_controls = ".custom-right-sidebar_category-about .category-notifications-button"
+    old_controls = ".custom-right-sidebar_category-about .category-notifications-tracking"
     expect(page).to have_no_css(old_controls)
-    find(".moaclab-category-hero__actions .category-notifications-button").click
-    expect(page).to have_css(".category-notifications-button.is-expanded")
+    expect(page).to have_no_css(".select-kit.category-notifications-button")
+    find(".moaclab-category-hero__actions .category-notifications-tracking").click
+    expect(page).to have_css(".notifications-tracking-content .notifications-tracking-btn")
     page.send_keys(:escape)
 
     saved_button = find(".moaclab-category-hero__actions .add-to-sidebar")
