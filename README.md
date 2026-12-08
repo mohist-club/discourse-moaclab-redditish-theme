@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.18.2`
+版本 / Version：`1.18.3`
+
+## 1.18.3
+
+- 类别页和标签页头部的通知铃铛改用 Discourse 新的 `CategoryNotificationsTracking` / `TagNotificationsTracking`，不再渲染已退役的 select-kit 通知按钮，消除后台「discourse.select-kit-rollout.legacy-render」弃用通知。外观不变：类别页仍是 40px 圆形图标按钮，标签页 36px。/ Category and tag hero notification bells use core's NotificationsTracking components instead of the retired select-kit notification buttons, clearing the `discourse.select-kit-rollout.legacy-render` admin notice.
 
 ## 1.18.2
 

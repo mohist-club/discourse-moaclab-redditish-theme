@@ -8,10 +8,10 @@ import didUpdate from "@ember/render-modifiers/modifiers/did-update";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
 import DButton from "discourse/components/d-button";
+import TagNotificationsTracking from "discourse/components/tag-notifications-tracking";
 import DMenu from "discourse/float-kit/components/d-menu";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import Composer from "discourse/models/composer";
-import TagNotificationsButton from "discourse/select-kit/components/tag-notifications-button";
 import { i18n } from "discourse-i18n";
 import AddToSidebar from "./add-to-sidebar";
 
@@ -166,9 +166,9 @@ export default class CustomTagBanner extends Component {
               />
             {{/if}}
             {{#if this.tagNotification}}
-              <TagNotificationsButton
+              <TagNotificationsTracking
+                @levelId={{this.tagNotification.notification_level}}
                 @onChange={{this.changeNotificationLevel}}
-                @value={{this.tagNotification.notification_level}}
               />
             {{/if}}
             <AddToSidebar @tag={{this.tag}} />
