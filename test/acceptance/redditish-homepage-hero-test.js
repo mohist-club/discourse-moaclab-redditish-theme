@@ -15,13 +15,14 @@ const KEYS = [
   "homepage_leaderboard_enabled",
 ];
 let tagRequests;
+let categoryId;
 
 function tagTopic(id, title, extra = {}) {
   return {
     id,
     title,
     slug: `topic-${id}`,
-    category_id: 1,
+    category_id: categoryId,
     views: 430,
     image_url: `https://moaclab.com/uploads/${id}.jpeg`,
     visible: true,
@@ -79,6 +80,7 @@ acceptance("Redditish Theme | homepage hero", function (needs) {
   });
 
   test("builds slides from tagged topics and skips closed ones", async function (assert) {
+    categoryId = this.owner.lookup("service:site").categories[0].id;
     await visit("/latest");
 
     assert.strictEqual(tagRequests.length, 1);
@@ -111,7 +113,7 @@ acceptance("Redditish Theme | homepage hero", function (needs) {
 
   test("puts pinned topics first, dedupes and respects the count", async function (assert) {
     settings.homepage_gb_works = [
-      { title: "手动置顶", topic_url: "https://moaclab.com/t/topic/2656" },
+      { title: "手动置顶", topic_url: "/t/topic/2656" },
     ];
     settings.homepage_hero_count = 2;
 
@@ -130,7 +132,7 @@ acceptance("Redditish Theme | homepage hero", function (needs) {
   test("only uses the pinned list when the tag is empty", async function (assert) {
     settings.homepage_hero_tag = "";
     settings.homepage_gb_works = [
-      { title: "手动置顶", topic_url: "https://moaclab.com/t/topic/2656" },
+      { title: "手动置顶", topic_url: "/t/topic/2656" },
     ];
 
     await visit("/latest");

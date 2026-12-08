@@ -15,10 +15,10 @@ function safeUrl(value, image) {
   }
   try {
     const url = new URL(value, window.location.origin);
-    if (
-      url.protocol !== "https:" ||
-      (!image && url.origin !== window.location.origin)
-    ) {
+    if (url.origin === window.location.origin) {
+      return url.href;
+    }
+    if (!image || url.protocol !== "https:") {
       return null;
     }
     return url.href;
