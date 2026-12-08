@@ -12,6 +12,7 @@ const KEYS = [
   "homepage_hero_count",
   "homepage_hero_order",
   "homepage_hero_skip_closed",
+  "homepage_leaderboard_enabled",
 ];
 let tagRequests;
 
@@ -41,6 +42,7 @@ acceptance("Redditish Theme | homepage hero", function (needs) {
     settings.homepage_hero_count = 5;
     settings.homepage_hero_order = "created";
     settings.homepage_hero_skip_closed = true;
+    settings.homepage_leaderboard_enabled = false;
   });
 
   needs.hooks.afterEach(function () {

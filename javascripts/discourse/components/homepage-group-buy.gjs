@@ -5,6 +5,8 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
+import { ajax } from "discourse/lib/ajax";
+import getURL from "discourse/lib/get-url";
 import { i18n } from "discourse-i18n";
 
 function safeUrl(value, image) {
@@ -68,16 +70,14 @@ async function fetchTaggedItems(signal) {
     return [];
   }
   const order =
-    settings.homepage_hero_order === "activity" ? "" : "?order=created";
+    settings.homepage_hero_order === "activity" ? {} : { order: "created" };
   try {
-    const response = await fetch(
-      `/tag/${encodeURIComponent(tag)}/l/latest.json${order}`,
-      { credentials: "same-origin", signal }
-    );
-    if (!response.ok) {
+    const data = await ajax(`/tag/${encodeURIComponent(tag)}/l/latest.json`, {
+      data: order,
+    });
+    if (signal.aborted) {
       return [];
     }
-    const data = await response.json();
     const topics = data.topic_list?.topics || [];
     return topics.flatMap((topic) => {
       if (
@@ -93,7 +93,7 @@ async function fetchTaggedItems(signal) {
             {
               title,
               prefix,
-              topic: `/t/${topic.slug || "topic"}/${topic.id}`,
+              topic: getURL(`/t/${topic.slug || "topic"}/${topic.id}`),
               topicId: String(topic.id),
               categoryId: topic.category_id,
               views: topic.views,
@@ -141,14 +141,10 @@ function imageSources(image) {
 
 async function fetchTopicImage(item, signal) {
   try {
-    const response = await fetch(`/t/${item.topicId}.json`, {
-      credentials: "same-origin",
-      signal,
-    });
-    if (!response.ok) {
+    const data = await ajax(`/t/${item.topicId}.json`);
+    if (signal.aborted) {
       return item;
     }
-    const data = await response.json();
     const firstPost = data.post_stream?.posts?.find(
       (post) => post.post_number === 1
     );
