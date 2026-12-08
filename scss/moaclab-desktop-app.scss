@@ -15,8 +15,11 @@
 //    avatar on the right; window buttons on Windows
 // =========================================================
 
-$rd-app-sidebar: 240px;
+$rd-app-sidebar: 224px;
 $rd-app-bar: 52px;
+
+// content starts this far down: the bar plus a gap
+$rd-app-top: $rd-app-bar + 12px;
 
 // the macOS window buttons: x 18, three 14px buttons 20px apart
 $rd-app-lights-w: 80px;
@@ -59,8 +62,9 @@ html.moaclab-desktop:has(> body.rd-app) {
   body.rd-app {
     // neutral, see-through selection and hover: they sit on the glass
     // (a tinted grey like --moaclab-pill looks off there)
-    --rd-app-selected: rgb(0 0 0 / 6.5%);
-    --rd-app-hover: rgb(0 0 0 / 4%);
+    --rd-app-selected: rgb(0 0 0 / 5.5%);
+    --rd-app-selected-shadow: none;
+    --rd-app-hover: rgb(0 0 0 / 3.5%);
     --d-sidebar-width: #{$rd-app-sidebar};
     --rd-app-left: var(--d-sidebar-width);
 
@@ -70,8 +74,11 @@ html.moaclab-desktop:has(> body.rd-app) {
 
     // room for the solid top bar; the sidebar pulls itself back up
     // (below) so that it still starts at the window top
+    // !important: pages such as /latest (body.navigation-*) set their
+    // own padding with a stronger selector, which put the hero under
+    // the bar
     #main-outlet-wrapper {
-      padding-top: $rd-app-bar;
+      padding-top: $rd-app-top !important;
     }
   }
 
@@ -93,7 +100,7 @@ html.moaclab-desktop:has(> body.rd-app) {
   body.rd-app[class].has-sidebar-page:not(.admin-interface) .sidebar-wrapper {
     top: 0;
     height: 100dvh;
-    margin-top: -$rd-app-bar;
+    margin-top: -$rd-app-top;
     border-right: 1px solid var(--moaclab-sidebar-divider);
     background: var(--moaclab-canvas);
   }
@@ -129,6 +136,14 @@ html.moaclab-desktop:has(> body.rd-app) {
         calc(100% - #{$rd-app-bar});
       background-repeat: no-repeat;
       background-attachment: fixed;
+    }
+
+    // on the glass the selection is a light, raised pill (as in macOS
+    // sidebars) rather than a grey patch
+    body.rd-app {
+      --rd-app-selected: rgb(255 255 255 / 72%);
+      --rd-app-selected-shadow: 0 0.5px 1.5px rgb(0 0 0 / 10%);
+      --rd-app-hover: rgb(255 255 255 / 38%);
     }
 
     // the bar only tints the glass beneath it
@@ -300,7 +315,7 @@ html.moaclab-desktop:has(> body.rd-app) {
     right: 0;
     z-index: 206;
     display: flex;
-    height: 36px;
+    height: $rd-app-bar;
   }
 }
 
@@ -390,6 +405,7 @@ html.moaclab-desktop:has(> body.rd-app) {
 
   &.is-active {
     background: var(--rd-app-selected);
+    box-shadow: var(--rd-app-selected-shadow);
     color: var(--moaclab-ink);
     font-weight: 600;
   }
@@ -797,6 +813,8 @@ body.rd-app .profiler-results {
       &,
       &:hover {
         background: var(--rd-app-selected);
+        box-shadow: var(--rd-app-selected-shadow);
+        font-weight: 600;
       }
     }
   }
