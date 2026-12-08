@@ -19,7 +19,11 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.3`
+版本 / Version：`1.17.4`
+
+## 1.17.4
+
+- 客户端：侧栏宽 224；玻璃上的选中行和当前标签改成浅色凸起胶囊（白 72% + 细阴影，文字加粗），无材质时为淡灰；修复 /latest 等页面内容区顶部留白被覆盖、横幅压在顶栏下的问题（留白 64px）；Windows 窗口按钮和 52px 顶栏同高。/ Client: 224px sidebar, light raised selection on the glass, content no longer under the bar on /latest, Windows caption buttons as tall as the bar.
 
 ## 1.17.3
 
