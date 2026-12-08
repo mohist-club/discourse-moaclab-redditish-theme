@@ -167,7 +167,7 @@ sidebar_studios_count:
     zh_CN: "显示的工作室数量，按最近更新排序。"
 
 svg_icons:
-  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large|plus"
+  default: "far-heart|far-comment|far-share-from-square|ellipsis|circle-info|rss|star|far-star|link|check|user|bookmark|far-bookmark|far-folder-open|table-cells-large|plus|globe|fab-discord|fab-qq|copy"
   type: list
   list_type: compact
 

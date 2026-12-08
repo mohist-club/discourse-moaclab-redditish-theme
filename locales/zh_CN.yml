@@ -88,3 +88,9 @@ zh_CN:
       other: "%{count} 浏览"
     badge_gb: "GB 开团中"
     badge_ic: "意向征集"
+  category_links:
+    title: "社区"
+    website: "官网"
+    qq: "QQ 群"
+    qq_copy: "复制群号"
+    qq_copied: "已复制 QQ 群号"

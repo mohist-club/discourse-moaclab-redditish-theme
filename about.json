@@ -33,7 +33,7 @@
     "moaclab-wordmark-dot": "assets/moaclab-wordmark-dot.svg"
   },
   "name": "Moaclab Redditish",
-  "theme_version": "1.18.1",
+  "theme_version": "1.18.2",
   "modifiers": {
     "serialize_topic_excerpts": true,
     "topic_thumbnail_sizes": [[620, 500], [1340, 1120]]

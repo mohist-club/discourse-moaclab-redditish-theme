@@ -90,3 +90,9 @@ en:
       other: "%{count} views"
     badge_gb: "Group buy"
     badge_ic: "Interest check"
+  category_links:
+    title: "Community"
+    website: "Website"
+    qq: "QQ group"
+    qq_copy: "Copy the group number"
+    qq_copied: "QQ group number copied"

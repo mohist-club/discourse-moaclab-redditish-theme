@@ -5,6 +5,7 @@ import icon from "discourse/helpers/d-icon";
 import { getCategoryAndTagUrl } from "discourse/lib/url";
 import { or } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
+import SidebarCategoryLinks from "./sidebar-category-links";
 import SidebarSubcategory from "./sidebar-subcategory";
 
 export default class SidebarAboutCategory extends Component {
@@ -79,6 +80,7 @@ export default class SidebarAboutCategory extends Component {
             </div>
           </dl>
         {{/if}}
+        <SidebarCategoryLinks @category={{this.category}} />
 
       </div>
       {{#if (or this.category.subcategories this.topTags.length)}}
