@@ -402,6 +402,18 @@ body:not(.admin-interface) .d-header .moaclab-header-create {
     }
   }
 
+  // desktop width: a filled pill by default, darker on hover
+  @media (width >= 768px) {
+    .moaclab-header-create__button {
+      background: var(--moaclab-pill);
+
+      &:hover,
+      &:focus-visible {
+        background: var(--moaclab-pill-hover);
+      }
+    }
+  }
+
   @media (width <= 767px) {
     .moaclab-header-create__button {
       justify-content: center;
