@@ -151,7 +151,10 @@ async function fetchTopicImage(item, signal) {
     if (!firstPost?.cooked) {
       return {
         ...item,
-        prefix: item.prefix ?? splitTitlePrefix(data.title).prefix,
+        prefix:
+          item.prefix === undefined
+            ? splitTitlePrefix(data.title).prefix
+            : item.prefix,
         categoryId: item.categoryId ?? data.category_id,
         views: item.views ?? data.views,
       };
@@ -164,7 +167,10 @@ async function fetchTopicImage(item, signal) {
       "img:not(.emoji):not(.avatar):not(.thumbnail-avatar)"
     );
     const meta = {
-      prefix: item.prefix ?? splitTitlePrefix(data.title).prefix,
+      prefix:
+        item.prefix === undefined
+          ? splitTitlePrefix(data.title).prefix
+          : item.prefix,
       categoryId: item.categoryId ?? data.category_id,
       views: item.views ?? data.views,
     };
