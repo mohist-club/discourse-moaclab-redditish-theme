@@ -19,7 +19,12 @@ https://github.com/mohist-club/discourse-moaclab-redditish-theme.git
 - Upstream: https://github.com/discourse/discourse-redditish-theme
 - Meta topic: https://meta.discourse.org/t/-/269466
 
-版本 / Version：`1.17.5`
+版本 / Version：`1.17.6`
+
+## 1.17.6
+
+- 网页顶栏右侧「+ 发帖」在桌面宽度下默认带浅灰底色，悬停加深；手机宽度仍是透明圆形图标。/ The web header's "+ Create" has a filled pill by default at desktop width.
+- 客户端「新建话题」和导航行一致：同样的右边界（预留同样的滚动条位置）、常规字重和侧栏文字色。/ Client New topic lines up with and looks like the sidebar rows.
 
 ## 1.17.5
 
