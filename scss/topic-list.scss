@@ -373,10 +373,29 @@ div.education {
   }
 }
 
-.moaclab-home-gb__label,
 .moaclab-home-gb__link {
   color: rgb(255 255 255 / 94%) !important;
   font-size: 0.875em;
+}
+
+.moaclab-home-gb__badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff !important;
+  background: rgb(255 255 255 / 22%);
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.6;
+  text-shadow: none;
+  backdrop-filter: blur(6px);
+
+  &--gb {
+    background: var(--moaclab-wordmark-color, #f25f5f);
+  }
+
+  &--ic {
+    background: var(--moaclab-wordmark-accent, #25a7a3);
+  }
 }
 
 .custom-post-bar-contents {

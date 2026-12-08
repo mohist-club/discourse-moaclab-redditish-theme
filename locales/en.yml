@@ -2,7 +2,7 @@ en:
   theme_metadata:
     settings:
       homepage_gb_works:
-        description: "Add homepage group buys individually. The first image in the topic's first post is used; topic links must be on this site."
+        description: "Topics pinned to the front of the homepage banner, in order. The first image in the topic's first post is used; topic links must be on this site."
         schema:
           properties:
             title:
@@ -80,6 +80,16 @@ en:
     home: "Home"
     login_title: "Log in"
     signup_title: "Sign up"
+  homepage_hero:
+    label: "Featured on the homepage"
+    choose: "Choose a slide"
+    go_to: "Go to slide %{position}"
+    view: "View →"
+    views:
+      one: "%{count} view"
+      other: "%{count} views"
+    badge_gb: "Group buy"
+    badge_ic: "Interest check"
   category_links:
     title: "Community"
     website: "Website"

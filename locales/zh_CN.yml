@@ -3,7 +3,7 @@ zh_CN:
     description: "Moaclab 的 Reddit 风格社区主题"
     settings:
       homepage_gb_works:
-        description: "逐条添加首页 GB 作品，自动使用话题首帖的第一张图片；话题链接须指向本站。"
+        description: "手动置顶到首页横幅最前面的话题，按顺序显示，自动使用话题首帖的第一张图片；话题链接须指向本站。"
         schema:
           properties:
             title:
@@ -79,6 +79,15 @@ zh_CN:
     home: "回到首页"
     login_title: "登录"
     signup_title: "注册"
+  homepage_hero:
+    label: "首页推荐"
+    choose: "选择横幅"
+    go_to: "切换到第 %{position} 张"
+    view: "查看 →"
+    views:
+      other: "%{count} 浏览"
+    badge_gb: "GB 开团中"
+    badge_ic: "意向征集"
   category_links:
     title: "社区"
     website: "官网"

@@ -5,8 +5,8 @@ hide_topic_footer_controls:
 homepage_gb_enabled:
   default: false
   description:
-    en: "Show the configured community group buy above the homepage topic composer."
-    zh_CN: "在社区首页发布话题框上方显示已配置的社区 GB 作品。"
+    en: "Show the homepage banner carousel above the topic composer. Slides come from the pinned list below plus topics with the banner tag."
+    zh_CN: "在社区首页发布话题框上方显示横幅轮播。内容为下方手动置顶的话题，加上带横幅标签的话题。"
 
 homepage_gb_works:
   type: objects
@@ -21,6 +21,36 @@ homepage_gb_works:
       topic_url:
         type: string
         required: true
+
+homepage_hero_tag:
+  default: "首页推荐"
+  description:
+    en: "Topics with this tag appear in the homepage banner automatically. Leave empty to use only the pinned list."
+    zh_CN: "带这个标签的话题自动进入首页横幅。留空则只显示手动置顶的话题。"
+
+homepage_hero_count:
+  default: 5
+  min: 1
+  max: 10
+  description:
+    en: "Maximum number of banner slides, pinned topics included."
+    zh_CN: "横幅最多显示几张，含手动置顶的话题。"
+
+homepage_hero_order:
+  type: enum
+  default: created
+  choices:
+    - created
+    - activity
+  description:
+    en: "Order of tagged topics: created (newest first) or activity (latest reply first)."
+    zh_CN: "带标签话题的排序：created 按发帖时间（新的在前），activity 按最近回复。"
+
+homepage_hero_skip_closed:
+  default: true
+  description:
+    en: "Leave closed or archived tagged topics out of the banner, so a finished group buy drops off when its topic is closed."
+    zh_CN: "带标签的话题关闭或存档后不再显示在横幅里，团结束关帖即自动下架。"
 
 show_like_count:
   default: true
