@@ -58,7 +58,7 @@ en:
     forward: "Forward"
     reload: "Reload"
     search: "Search (⌘K)"
-    create: "Create"
+    create: "New topic"
     minimize: "Minimize"
     maximize: "Maximize"
     close: "Close"
